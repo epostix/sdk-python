@@ -182,6 +182,7 @@ class _TransportCore:
         spec: OperationSpec,
         path: Sequence[str],
         query: Mapping[str, Any] | None,
+        header_params: Mapping[str, Any] | None,
         body: Any,
         encode: Codec | None,
         decode: Codec | None,
@@ -197,7 +198,7 @@ class _TransportCore:
         base = (options.base_url if options else None) or self._config.base_url
         url = base.rstrip("/") + build_path(spec, path)
 
-        headers = self._base_headers(options, "application/json")
+        headers = self._base_headers(options, "application/json", header_params)
 
         if payload is not None:
             headers["content-type"] = "application/json"
@@ -219,13 +220,19 @@ class _TransportCore:
             deadline=deadline,
         )
 
-    def _base_headers(self, options: RequestOptions | None, accept: str) -> dict[str, str]:
+    def _base_headers(
+        self,
+        options: RequestOptions | None,
+        accept: str,
+        header_params: Mapping[str, Any] | None = None,
+    ) -> dict[str, str]:
         headers: dict[str, str] = {
             "accept": accept,
             "authorization": f"Bearer {self._config.api_key}",
             "user-agent": self._config.user_agent,
         }
         headers.update(self._config.default_headers)
+        headers.update(build_query(header_params))
 
         if options is not None and options.headers is not None:
             headers.update(options.headers)
@@ -551,13 +558,16 @@ class Transport(_TransportCore):
         *,
         path: Sequence[str] = (),
         query: Mapping[str, Any] | None = None,
+        headers: Mapping[str, Any] | None = None,
         body: Any = NOT_GIVEN,
         encode: Codec | None = None,
         decode: Codec | None = None,
         idempotency_key: str | None = None,
         options: RequestOptions | None = None,
     ) -> Any:
-        plan = self._plan_request(spec, path, query, body, encode, decode, idempotency_key, options)
+        plan = self._plan_request(
+            spec, path, query, headers, body, encode, decode, idempotency_key, options
+        )
         attempts = _Attempts(started=self._config.now())
         exhausted: RetriesExhaustedReason | None = None
 
@@ -658,13 +668,16 @@ class AsyncTransport(_TransportCore):
         *,
         path: Sequence[str] = (),
         query: Mapping[str, Any] | None = None,
+        headers: Mapping[str, Any] | None = None,
         body: Any = NOT_GIVEN,
         encode: Codec | None = None,
         decode: Codec | None = None,
         idempotency_key: str | None = None,
         options: RequestOptions | None = None,
     ) -> Any:
-        plan = self._plan_request(spec, path, query, body, encode, decode, idempotency_key, options)
+        plan = self._plan_request(
+            spec, path, query, headers, body, encode, decode, idempotency_key, options
+        )
         attempts = _Attempts(started=self._config.now())
         exhausted: RetriesExhaustedReason | None = None
 

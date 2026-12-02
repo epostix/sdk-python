@@ -468,7 +468,7 @@ CODEC_CONTACT: Codec = ModelCodec(
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
         FieldSpec("status_changed_at", "status_changed_at", lambda: DATETIME, False, True),
         FieldSpec("status_reason", "status_reason", lambda: PASSTHROUGH, False, True),
-        FieldSpec("status_source", "status_source", lambda: CODEC_CONTACT_STATUS_SOURCE_OBJECT, False, True),
+        FieldSpec("status_source", "status_source", lambda: CODEC_CONSENT_SOURCE, False, True),
         FieldSpec("suppressions", "suppressions", lambda: ArrayCodec(lambda: CODEC_SUPPRESSION_RECORD), False, False),
     ),
 )
@@ -934,18 +934,8 @@ CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA: Codec = ModelCodec(
         FieldSpec("previous_status", "previous_status", lambda: CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_PREVIOUS_STATUS, True, True),
         FieldSpec("reason", "reason", lambda: PASSTHROUGH, True, True),
         FieldSpec("sequence", "sequence", lambda: PASSTHROUGH, True, False),
-        FieldSpec("source", "source", lambda: CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_SOURCE_OBJECT, True, True),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
         FieldSpec("status", "status", lambda: CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_STATUS, True, False),
-    ),
-)
-CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_SOURCE_OBJECT: Codec = ModelCodec(
-    models.ContactStatusChangedEventDataSourceObject,
-    (
-    ),
-)
-CODEC_CONTACT_STATUS_SOURCE_OBJECT: Codec = ModelCodec(
-    models.ContactStatusSourceObject,
-    (
     ),
 )
 CODEC_CONTACT_UPDATE: Codec = ModelCodec(
@@ -1697,10 +1687,10 @@ CODEC_SUPPRESSION: Codec = ModelCodec(
         FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
         FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
         FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
-        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN_OBJECT, True, True),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, True, True),
         FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_REASON, True, False),
         FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, True, False),
-        FieldSpec("source", "source", lambda: CODEC_SUPPRESSION_SOURCE_OBJECT, True, True),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
         FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, True, True),
         FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, True, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
@@ -1720,46 +1710,26 @@ CODEC_SUPPRESSION_DETAIL: Codec = ModelCodec(
         FieldSpec("suppressions", "suppressions", lambda: ArrayCodec(lambda: CODEC_SUPPRESSION_RECORD), True, False),
         FieldSpec("bounce_history", "bounce_history", lambda: ArrayCodec(lambda: CODEC_BOUNCE_HISTORY_ENTRY), False, False),
         FieldSpec("created_at", "created_at", lambda: DATETIME, False, False),
-        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_DETAIL_ORIGIN_OBJECT, False, True),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, False, True),
         FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_DETAIL_REASON, False, False),
         FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, False, False),
-        FieldSpec("source", "source", lambda: CODEC_SUPPRESSION_DETAIL_SOURCE_OBJECT, False, True),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, False, True),
         FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, False, True),
         FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, False, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, False, False),
-    ),
-)
-CODEC_SUPPRESSION_DETAIL_ORIGIN_OBJECT: Codec = ModelCodec(
-    models.SuppressionDetailOriginObject,
-    (
-    ),
-)
-CODEC_SUPPRESSION_DETAIL_SOURCE_OBJECT: Codec = ModelCodec(
-    models.SuppressionDetailSourceObject,
-    (
     ),
 )
 CODEC_SUPPRESSION_EVENT_DATA: Codec = ModelCodec(
     models.SuppressionEventData,
     (
         FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
-        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_EVENT_DATA_ORIGIN_OBJECT, True, True),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, True, True),
         FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_EVENT_DATA_REASON, True, False),
         FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, True, False),
-        FieldSpec("source", "source", lambda: CODEC_SUPPRESSION_EVENT_DATA_SOURCE_OBJECT, True, True),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
         FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, True, False),
         FieldSpec("created_at", "created_at", lambda: DATETIME, False, False),
         FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, False, False),
-    ),
-)
-CODEC_SUPPRESSION_EVENT_DATA_ORIGIN_OBJECT: Codec = ModelCodec(
-    models.SuppressionEventDataOriginObject,
-    (
-    ),
-)
-CODEC_SUPPRESSION_EVENT_DATA_SOURCE_OBJECT: Codec = ModelCodec(
-    models.SuppressionEventDataSourceObject,
-    (
     ),
 )
 CODEC_SUPPRESSION_LIST_RESPONSE: Codec = ModelCodec(
@@ -1770,37 +1740,17 @@ CODEC_SUPPRESSION_LIST_RESPONSE: Codec = ModelCodec(
         FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
     ),
 )
-CODEC_SUPPRESSION_ORIGIN_OBJECT: Codec = ModelCodec(
-    models.SuppressionOriginObject,
-    (
-    ),
-)
 CODEC_SUPPRESSION_RECORD: Codec = ModelCodec(
     models.SuppressionRecord,
     (
         FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
-        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_RECORD_ORIGIN_OBJECT, True, True),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, True, True),
         FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_RECORD_REASON, True, False),
         FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, True, False),
-        FieldSpec("source", "source", lambda: CODEC_SUPPRESSION_RECORD_SOURCE_OBJECT, True, True),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
         FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, True, True),
         FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, True, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
-    ),
-)
-CODEC_SUPPRESSION_RECORD_ORIGIN_OBJECT: Codec = ModelCodec(
-    models.SuppressionRecordOriginObject,
-    (
-    ),
-)
-CODEC_SUPPRESSION_RECORD_SOURCE_OBJECT: Codec = ModelCodec(
-    models.SuppressionRecordSourceObject,
-    (
-    ),
-)
-CODEC_SUPPRESSION_SOURCE_OBJECT: Codec = ModelCodec(
-    models.SuppressionSourceObject,
-    (
     ),
 )
 CODEC_TAG: Codec = ModelCodec(

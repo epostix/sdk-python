@@ -1314,7 +1314,7 @@ class Contact(Model):
     name: str | NotGiven = NOT_GIVEN
     status_changed_at: datetime | None | NotGiven = NOT_GIVEN
     status_reason: str | None | NotGiven = NOT_GIVEN
-    status_source: ContactStatusSourceObject | None | NotGiven = NOT_GIVEN
+    status_source: ConsentSource | str | None | NotGiven = NOT_GIVEN
     suppressions: list[SuppressionRecord] | NotGiven = NOT_GIVEN
 
 
@@ -1732,18 +1732,8 @@ class ContactStatusChangedEventData(Model):
     previous_status: ContactStatusChangedEventDataPreviousStatus | str | None
     reason: str | None
     sequence: int
-    source: ContactStatusChangedEventDataSourceObject | None
+    source: ConsentSource | str | None
     status: ContactStatusChangedEventDataStatus | str
-
-
-@dataclass
-class ContactStatusChangedEventDataSourceObject(Model):
-    pass
-
-
-@dataclass
-class ContactStatusSourceObject(Model):
-    pass
 
 
 @dataclass
@@ -2422,10 +2412,10 @@ class Suppression(Model):
     created_at: datetime
     email: str
     id: str
-    origin: SuppressionOriginObject | None
+    origin: SuppressionOrigin | str | None
     reason: SuppressionReason | str
     scope: SuppressionScope | str
-    source: SuppressionSourceObject | None
+    source: ConsentSource | str | None
     suppressed_until: datetime | None
     temporary: bool
     updated_at: datetime
@@ -2443,45 +2433,25 @@ class SuppressionDetail(Model):
     suppressions: list[SuppressionRecord]
     bounce_history: list[BounceHistoryEntry] | NotGiven = NOT_GIVEN
     created_at: datetime | NotGiven = NOT_GIVEN
-    origin: SuppressionDetailOriginObject | None | NotGiven = NOT_GIVEN
+    origin: SuppressionOrigin | str | None | NotGiven = NOT_GIVEN
     reason: SuppressionDetailReason | str | NotGiven = NOT_GIVEN
     scope: SuppressionScope | str | NotGiven = NOT_GIVEN
-    source: SuppressionDetailSourceObject | None | NotGiven = NOT_GIVEN
+    source: ConsentSource | str | None | NotGiven = NOT_GIVEN
     suppressed_until: datetime | None | NotGiven = NOT_GIVEN
     temporary: bool | NotGiven = NOT_GIVEN
     updated_at: datetime | NotGiven = NOT_GIVEN
 
 
 @dataclass
-class SuppressionDetailOriginObject(Model):
-    pass
-
-
-@dataclass
-class SuppressionDetailSourceObject(Model):
-    pass
-
-
-@dataclass
 class SuppressionEventData(Model):
     email: str
-    origin: SuppressionEventDataOriginObject | None
+    origin: SuppressionOrigin | str | None
     reason: SuppressionEventDataReason | str
     scope: SuppressionScope | str
-    source: SuppressionEventDataSourceObject | None
+    source: ConsentSource | str | None
     temporary: bool
     created_at: datetime | NotGiven = NOT_GIVEN
     suppressed_until: datetime | NotGiven = NOT_GIVEN
-
-
-@dataclass
-class SuppressionEventDataOriginObject(Model):
-    pass
-
-
-@dataclass
-class SuppressionEventDataSourceObject(Model):
-    pass
 
 
 @dataclass
@@ -2492,35 +2462,15 @@ class SuppressionListResponse(Model):
 
 
 @dataclass
-class SuppressionOriginObject(Model):
-    pass
-
-
-@dataclass
 class SuppressionRecord(Model):
     created_at: datetime
-    origin: SuppressionRecordOriginObject | None
+    origin: SuppressionOrigin | str | None
     reason: SuppressionRecordReason | str
     scope: SuppressionScope | str
-    source: SuppressionRecordSourceObject | None
+    source: ConsentSource | str | None
     suppressed_until: datetime | None
     temporary: bool
     updated_at: datetime
-
-
-@dataclass
-class SuppressionRecordOriginObject(Model):
-    pass
-
-
-@dataclass
-class SuppressionRecordSourceObject(Model):
-    pass
-
-
-@dataclass
-class SuppressionSourceObject(Model):
-    pass
 
 
 @dataclass

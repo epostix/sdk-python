@@ -21,7 +21,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["activateCustomFieldConstraints"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -35,7 +35,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["archiveCustomField"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -49,7 +49,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["cancelCustomFieldConstraints"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -75,7 +75,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["createCustomFieldChild"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -91,7 +91,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["createCustomFieldOption"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -216,7 +216,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["reorderCustomFieldOptions"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -232,7 +232,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["replaceCustomFieldGrants"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -248,7 +248,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["restoreCustomField"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -262,7 +262,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["retireCustomFieldOption"],
                 path=(field_id, option_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -276,7 +276,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["updateCustomField"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -292,7 +292,7 @@ class CustomFieldsResource:
             self._transport.execute(
                 OPERATIONS["updateCustomFieldOption"],
                 path=(field_id, option_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -313,7 +313,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["activateCustomFieldConstraints"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -327,7 +327,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["archiveCustomField"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -341,7 +341,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["cancelCustomFieldConstraints"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -367,7 +367,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["createCustomFieldChild"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -383,7 +383,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["createCustomFieldOption"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -508,7 +508,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["reorderCustomFieldOptions"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -524,7 +524,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["replaceCustomFieldGrants"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -540,7 +540,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["restoreCustomField"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -554,7 +554,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["retireCustomFieldOption"],
                 path=(field_id, option_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 decode=codecs.CODEC_CUSTOM_FIELD,
@@ -568,7 +568,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["updateCustomField"],
                 path=(field_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -584,7 +584,7 @@ class AsyncCustomFieldsResource:
             await self._transport.execute(
                 OPERATIONS["updateCustomFieldOption"],
                 path=(field_id, option_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,

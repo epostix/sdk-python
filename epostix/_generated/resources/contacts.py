@@ -364,7 +364,7 @@ class ContactsResource:
             self._transport.execute(
                 OPERATIONS["updateContact"],
                 path=(contact_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -380,7 +380,7 @@ class ContactsResource:
             self._transport.execute(
                 OPERATIONS["upsertContact"],
                 path=(email,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -743,7 +743,7 @@ class AsyncContactsResource:
             await self._transport.execute(
                 OPERATIONS["updateContact"],
                 path=(contact_id,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
@@ -759,7 +759,7 @@ class AsyncContactsResource:
             await self._transport.execute(
                 OPERATIONS["upsertContact"],
                 path=(email,),
-                query={
+                headers={
                     "If-Match": if_match,
                 },
                 body=body,
