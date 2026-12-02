@@ -16,6 +16,12 @@ from ._generated.resources.attachments import (
 from ._generated.resources.attachments import (
     AttachmentsResource as GeneratedAttachmentsResource,
 )
+from ._generated.resources.contacts import (
+    AsyncContactsResource as GeneratedAsyncContactsResource,
+)
+from ._generated.resources.contacts import (
+    ContactsResource as GeneratedContactsResource,
+)
 from ._generated.resources.inbound import (
     AsyncInboundResource as GeneratedAsyncInboundResource,
 )
@@ -214,3 +220,29 @@ class AsyncInboundResource(GeneratedAsyncInboundResource):
                 chunks.append(chunk)
 
         return b"".join(chunks)
+
+
+class ContactsResource(GeneratedContactsResource):
+    def download_contact_export(
+        self, export_id: str, *, options: RequestOptions | None = None
+    ) -> RawContent:
+        response, metadata = self._transport.execute_raw(
+            OPERATIONS["downloadContactExport"],
+            path=(export_id,),
+            options=options,
+        )
+
+        return RawContent(response, metadata)
+
+
+class AsyncContactsResource(GeneratedAsyncContactsResource):
+    async def download_contact_export(
+        self, export_id: str, *, options: RequestOptions | None = None
+    ) -> AsyncRawContent:
+        response, metadata = await self._transport.execute_raw(
+            OPERATIONS["downloadContactExport"],
+            path=(export_id,),
+            options=options,
+        )
+
+        return AsyncRawContent(response, metadata)

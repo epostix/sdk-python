@@ -77,6 +77,16 @@ class ApiKeysResource:
             options=options,
         )
 
+    def get_integration_context(self, *, options: RequestOptions | None = None) -> models.IntegrationContext:
+        return cast(
+            models.IntegrationContext,
+            self._transport.execute(
+                OPERATIONS["getIntegrationContext"],
+                decode=codecs.CODEC_INTEGRATION_CONTEXT,
+                options=options,
+            ),
+        )
+
     def list_api_keys(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.APIKeyListResponse:
         return cast(
             models.APIKeyListResponse,
@@ -185,6 +195,16 @@ class AsyncApiKeysResource:
             cursor_param="starting_after",
             backward_cursor_param="ending_before",
             options=options,
+        )
+
+    async def get_integration_context(self, *, options: RequestOptions | None = None) -> models.IntegrationContext:
+        return cast(
+            models.IntegrationContext,
+            await self._transport.execute(
+                OPERATIONS["getIntegrationContext"],
+                decode=codecs.CODEC_INTEGRATION_CONTEXT,
+                options=options,
+            ),
         )
 
     async def list_api_keys(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.APIKeyListResponse:

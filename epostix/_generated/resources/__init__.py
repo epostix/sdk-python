@@ -9,7 +9,9 @@ from .analytics import AsyncAnalyticsResource, AnalyticsResource
 from .api_keys import AsyncApiKeysResource, ApiKeysResource
 from .attachments import AsyncAttachmentsResource, AttachmentsResource
 from .broadcasts import AsyncBroadcastsResource, BroadcastsResource
+from .contact_events import AsyncContactEventsResource, ContactEventsResource
 from .contacts import AsyncContactsResource, ContactsResource
+from .custom_fields import AsyncCustomFieldsResource, CustomFieldsResource
 from .domains import AsyncDomainsResource, DomainsResource
 from .emails import AsyncEmailsResource, EmailsResource
 from .events import AsyncEventsResource, EventsResource
@@ -26,7 +28,9 @@ class Resources:
     api_keys: ApiKeysResource
     attachments: AttachmentsResource
     broadcasts: BroadcastsResource
+    contact_events: ContactEventsResource
     contacts: ContactsResource
+    custom_fields: CustomFieldsResource
     domains: DomainsResource
     emails: EmailsResource
     events: EventsResource
@@ -43,7 +47,9 @@ class AsyncResources:
     api_keys: AsyncApiKeysResource
     attachments: AsyncAttachmentsResource
     broadcasts: AsyncBroadcastsResource
+    contact_events: AsyncContactEventsResource
     contacts: AsyncContactsResource
+    custom_fields: AsyncCustomFieldsResource
     domains: AsyncDomainsResource
     emails: AsyncEmailsResource
     events: AsyncEventsResource
@@ -60,7 +66,9 @@ def build_resources(transport: Transport) -> Resources:
         api_keys=ApiKeysResource(transport),
         attachments=AttachmentsResource(transport),
         broadcasts=BroadcastsResource(transport),
+        contact_events=ContactEventsResource(transport),
         contacts=ContactsResource(transport),
+        custom_fields=CustomFieldsResource(transport),
         domains=DomainsResource(transport),
         emails=EmailsResource(transport),
         events=EventsResource(transport),
@@ -78,7 +86,9 @@ def build_async_resources(transport: AsyncTransport) -> AsyncResources:
         api_keys=AsyncApiKeysResource(transport),
         attachments=AsyncAttachmentsResource(transport),
         broadcasts=AsyncBroadcastsResource(transport),
+        contact_events=AsyncContactEventsResource(transport),
         contacts=AsyncContactsResource(transport),
+        custom_fields=AsyncCustomFieldsResource(transport),
         domains=AsyncDomainsResource(transport),
         emails=AsyncEmailsResource(transport),
         events=AsyncEventsResource(transport),

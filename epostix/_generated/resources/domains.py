@@ -45,6 +45,17 @@ class DomainsResource:
             ),
         )
 
+    def get_domain_sending_capacity(self, domain_id: str, *, options: RequestOptions | None = None) -> models.SendingCapacity:
+        return cast(
+            models.SendingCapacity,
+            self._transport.execute(
+                OPERATIONS["getDomainSendingCapacity"],
+                path=(domain_id,),
+                decode=codecs.CODEC_SENDING_CAPACITY,
+                options=options,
+            ),
+        )
+
     def list_domains(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, status: models.ListDomainsStatus | str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.DomainListResponse:
         return cast(
             models.DomainListResponse,
@@ -132,6 +143,17 @@ class AsyncDomainsResource:
                 OPERATIONS["getDomain"],
                 path=(domain_id,),
                 decode=codecs.CODEC_DOMAIN,
+                options=options,
+            ),
+        )
+
+    async def get_domain_sending_capacity(self, domain_id: str, *, options: RequestOptions | None = None) -> models.SendingCapacity:
+        return cast(
+            models.SendingCapacity,
+            await self._transport.execute(
+                OPERATIONS["getDomainSendingCapacity"],
+                path=(domain_id,),
+                decode=codecs.CODEC_SENDING_CAPACITY,
                 options=options,
             ),
         )

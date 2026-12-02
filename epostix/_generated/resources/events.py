@@ -27,7 +27,7 @@ class EventsResource:
             ),
         )
 
-    def list_events(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.EventListResponse:
+    def list_events(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, send_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.EventListResponse:
         return cast(
             models.EventListResponse,
             self._transport.execute(
@@ -38,6 +38,7 @@ class EventsResource:
                     "ending_before": ending_before,
                     "event_type": event_type,
                     "email_id": email_id,
+                    "send_id": send_id,
                     "domain_id": domain_id,
                     "to": to,
                     "from": from_,
@@ -50,7 +51,7 @@ class EventsResource:
             ),
         )
 
-    def list_events_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> Paginator[models.Event]:
+    def list_events_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, send_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> Paginator[models.Event]:
         return Paginator[models.Event](
             self._transport,
             OPERATIONS["listEvents"],
@@ -60,6 +61,7 @@ class EventsResource:
                 "ending_before": ending_before,
                 "event_type": event_type,
                 "email_id": email_id,
+                "send_id": send_id,
                 "domain_id": domain_id,
                 "to": to,
                 "from": from_,
@@ -89,7 +91,7 @@ class AsyncEventsResource:
             ),
         )
 
-    async def list_events(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.EventListResponse:
+    async def list_events(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, send_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.EventListResponse:
         return cast(
             models.EventListResponse,
             await self._transport.execute(
@@ -100,6 +102,7 @@ class AsyncEventsResource:
                     "ending_before": ending_before,
                     "event_type": event_type,
                     "email_id": email_id,
+                    "send_id": send_id,
                     "domain_id": domain_id,
                     "to": to,
                     "from": from_,
@@ -112,7 +115,7 @@ class AsyncEventsResource:
             ),
         )
 
-    def list_events_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> AsyncPaginator[models.Event]:
+    def list_events_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, event_type: models.ListEventsEventType | str | NotGiven = NOT_GIVEN, email_id: str | NotGiven = NOT_GIVEN, send_id: str | NotGiven = NOT_GIVEN, domain_id: str | NotGiven = NOT_GIVEN, to: str | NotGiven = NOT_GIVEN, from_: str | NotGiven = NOT_GIVEN, tags: list[str] | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> AsyncPaginator[models.Event]:
         return AsyncPaginator[models.Event](
             self._transport,
             OPERATIONS["listEvents"],
@@ -122,6 +125,7 @@ class AsyncEventsResource:
                 "ending_before": ending_before,
                 "event_type": event_type,
                 "email_id": email_id,
+                "send_id": send_id,
                 "domain_id": domain_id,
                 "to": to,
                 "from": from_,

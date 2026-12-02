@@ -35,6 +35,41 @@ class ContactsResource:
             ),
         )
 
+    def cancel_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            self._transport.execute(
+                OPERATIONS["cancelFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
+    def confirm_contact_restore(self, restore_id: str, body: models.ContactRestoreConfirm | None = None, *, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            self._transport.execute(
+                OPERATIONS["confirmContactRestore"],
+                path=(restore_id,),
+                body=body,
+                encode=codecs.CODEC_CONTACT_RESTORE_CONFIRM,
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                options=options,
+            ),
+        )
+
+    def confirm_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            self._transport.execute(
+                OPERATIONS["confirmFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
     def create_contact(self, body: models.ContactCreate, *, options: RequestOptions | None = None) -> models.Contact:
         return cast(
             models.Contact,
@@ -43,6 +78,58 @@ class ContactsResource:
                 body=body,
                 encode=codecs.CODEC_CONTACT_CREATE,
                 decode=codecs.CODEC_CONTACT,
+                options=options,
+            ),
+        )
+
+    def create_contact_export(self, body: models.ContactExportCreate, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.ContactExport:
+        return cast(
+            models.ContactExport,
+            self._transport.execute(
+                OPERATIONS["createContactExport"],
+                body=body,
+                encode=codecs.CODEC_CONTACT_EXPORT_CREATE,
+                decode=codecs.CODEC_CONTACT_EXPORT,
+                idempotency_key=idempotency_key,
+                options=options,
+            ),
+        )
+
+    def create_contact_restore(self, body: models.CreateContactRestoreBodyObject, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            self._transport.execute(
+                OPERATIONS["createContactRestore"],
+                body=body,
+                encode=codecs.CODEC_CREATE_CONTACT_RESTORE_BODY_OBJECT,
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                idempotency_key=idempotency_key,
+                options=options,
+            ),
+        )
+
+    def create_field_job(self, body: models.FieldJobCreate, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            self._transport.execute(
+                OPERATIONS["createFieldJob"],
+                body=body,
+                encode=codecs.CODEC_FIELD_JOB_CREATE,
+                decode=codecs.CODEC_FIELD_JOB,
+                idempotency_key=idempotency_key,
+                options=options,
+            ),
+        )
+
+    def create_preference_link(self, contact_id: str, body: models.CreatePreferenceLinkBodyObject, *, options: RequestOptions | None = None) -> models.PreferenceLink:
+        return cast(
+            models.PreferenceLink,
+            self._transport.execute(
+                OPERATIONS["createPreferenceLink"],
+                path=(contact_id,),
+                body=body,
+                encode=codecs.CODEC_CREATE_PREFERENCE_LINK_BODY_OBJECT,
+                decode=codecs.CODEC_PREFERENCE_LINK,
                 options=options,
             ),
         )
@@ -65,7 +152,86 @@ class ContactsResource:
             ),
         )
 
-    def list_contacts(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.ContactListResponse:
+    def get_contact_export(self, export_id: str, *, options: RequestOptions | None = None) -> models.ContactExport:
+        return cast(
+            models.ContactExport,
+            self._transport.execute(
+                OPERATIONS["getContactExport"],
+                path=(export_id,),
+                decode=codecs.CODEC_CONTACT_EXPORT,
+                options=options,
+            ),
+        )
+
+    def get_contact_restore(self, restore_id: str, *, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            self._transport.execute(
+                OPERATIONS["getContactRestore"],
+                path=(restore_id,),
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                options=options,
+            ),
+        )
+
+    def get_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            self._transport.execute(
+                OPERATIONS["getFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
+    def list_contact_custom_field_history(self, contact_id: str, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.CustomFieldHistory:
+        return cast(
+            models.CustomFieldHistory,
+            self._transport.execute(
+                OPERATIONS["listContactCustomFieldHistory"],
+                path=(contact_id,),
+                query={
+                    "limit": limit,
+                    "starting_after": starting_after,
+                },
+                decode=codecs.CODEC_CUSTOM_FIELD_HISTORY,
+                options=options,
+            ),
+        )
+
+    def list_contact_custom_field_history_iterate(self, contact_id: str, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> Paginator[models.CustomFieldRevision]:
+        return Paginator[models.CustomFieldRevision](
+            self._transport,
+            OPERATIONS["listContactCustomFieldHistory"],
+            path=(contact_id,),
+            query={
+                "limit": limit,
+                "starting_after": starting_after,
+            },
+            item_codec=codecs.CODEC_CUSTOM_FIELD_REVISION,
+            cursor_param="starting_after",
+            backward_cursor_param=None,
+            options=options,
+        )
+
+    def list_contact_restore_results(self, restore_id: str, *, state: models.FieldJobResultState | str | NotGiven = NOT_GIVEN, after: int | NotGiven = NOT_GIVEN, limit: int | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.FieldJobResultList:
+        return cast(
+            models.FieldJobResultList,
+            self._transport.execute(
+                OPERATIONS["listContactRestoreResults"],
+                path=(restore_id,),
+                query={
+                    "state": state,
+                    "after": after,
+                    "limit": limit,
+                },
+                decode=codecs.CODEC_FIELD_JOB_RESULT_LIST,
+                options=options,
+            ),
+        )
+
+    def list_contacts(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, custom_fields: list[str] | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.ContactListResponse:
         return cast(
             models.ContactListResponse,
             self._transport.execute(
@@ -80,13 +246,14 @@ class ContactsResource:
                     "tag_id": tag_id,
                     "created_after": created_after,
                     "created_before": created_before,
+                    "custom_fields": custom_fields,
                 },
                 decode=codecs.CODEC_CONTACT_LIST_RESPONSE,
                 options=options,
             ),
         )
 
-    def list_contacts_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> Paginator[models.Contact]:
+    def list_contacts_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, custom_fields: list[str] | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> Paginator[models.Contact]:
         return Paginator[models.Contact](
             self._transport,
             OPERATIONS["listContacts"],
@@ -100,6 +267,7 @@ class ContactsResource:
                 "tag_id": tag_id,
                 "created_after": created_after,
                 "created_before": created_before,
+                "custom_fields": custom_fields,
             },
             item_codec=codecs.CODEC_CONTACT,
             cursor_param="starting_after",
@@ -107,11 +275,74 @@ class ContactsResource:
             options=options,
         )
 
+    def list_field_job_results(self, job_id: str, *, state: models.FieldJobResultState | str | NotGiven = NOT_GIVEN, after: int | NotGiven = NOT_GIVEN, limit: int | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.FieldJobResultList:
+        return cast(
+            models.FieldJobResultList,
+            self._transport.execute(
+                OPERATIONS["listFieldJobResults"],
+                path=(job_id,),
+                query={
+                    "state": state,
+                    "after": after,
+                    "limit": limit,
+                },
+                decode=codecs.CODEC_FIELD_JOB_RESULT_LIST,
+                options=options,
+            ),
+        )
+
     def remove_contact_tag(self, contact_id: str, tag_id: str, *, options: RequestOptions | None = None) -> None:
         self._transport.execute(
             OPERATIONS["removeContactTag"],
             path=(contact_id, tag_id,),
             options=options,
+        )
+
+    def retry_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            self._transport.execute(
+                OPERATIONS["retryFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
+    def revise_contact_restore(self, restore_id: str, body: models.ContactRestorePlan, *, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            self._transport.execute(
+                OPERATIONS["reviseContactRestore"],
+                path=(restore_id,),
+                body=body,
+                encode=codecs.CODEC_CONTACT_RESTORE_PLAN,
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                options=options,
+            ),
+        )
+
+    def search_contacts(self, body: models.ContactSearchRequest, *, options: RequestOptions | None = None) -> models.ContactListResponse:
+        return cast(
+            models.ContactListResponse,
+            self._transport.execute(
+                OPERATIONS["searchContacts"],
+                body=body,
+                encode=codecs.CODEC_CONTACT_SEARCH_REQUEST,
+                decode=codecs.CODEC_CONTACT_LIST_RESPONSE,
+                options=options,
+            ),
+        )
+
+    def undo_field_operation(self, operation_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            self._transport.execute(
+                OPERATIONS["undoFieldOperation"],
+                path=(operation_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
         )
 
     def unsubscribe_contact(self, contact_id: str, body: models.UnsubscribeContactBodyObject | None = None, *, options: RequestOptions | None = None) -> models.Contact:
@@ -127,12 +358,15 @@ class ContactsResource:
             ),
         )
 
-    def update_contact(self, contact_id: str, body: models.ContactUpdate, *, options: RequestOptions | None = None) -> models.Contact:
+    def update_contact(self, contact_id: str, body: models.ContactUpdate, *, if_match: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.Contact:
         return cast(
             models.Contact,
             self._transport.execute(
                 OPERATIONS["updateContact"],
                 path=(contact_id,),
+                query={
+                    "If-Match": if_match,
+                },
                 body=body,
                 encode=codecs.CODEC_CONTACT_UPDATE,
                 decode=codecs.CODEC_CONTACT,
@@ -140,12 +374,15 @@ class ContactsResource:
             ),
         )
 
-    def upsert_contact(self, email: str, body: models.ContactUpsert, *, options: RequestOptions | None = None) -> models.Contact:
+    def upsert_contact(self, email: str, body: models.ContactUpsert, *, if_match: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.Contact:
         return cast(
             models.Contact,
             self._transport.execute(
                 OPERATIONS["upsertContact"],
                 path=(email,),
+                query={
+                    "If-Match": if_match,
+                },
                 body=body,
                 encode=codecs.CODEC_CONTACT_UPSERT,
                 decode=codecs.CODEC_CONTACT,
@@ -177,6 +414,41 @@ class AsyncContactsResource:
             ),
         )
 
+    async def cancel_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            await self._transport.execute(
+                OPERATIONS["cancelFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
+    async def confirm_contact_restore(self, restore_id: str, body: models.ContactRestoreConfirm | None = None, *, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            await self._transport.execute(
+                OPERATIONS["confirmContactRestore"],
+                path=(restore_id,),
+                body=body,
+                encode=codecs.CODEC_CONTACT_RESTORE_CONFIRM,
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                options=options,
+            ),
+        )
+
+    async def confirm_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            await self._transport.execute(
+                OPERATIONS["confirmFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
     async def create_contact(self, body: models.ContactCreate, *, options: RequestOptions | None = None) -> models.Contact:
         return cast(
             models.Contact,
@@ -185,6 +457,58 @@ class AsyncContactsResource:
                 body=body,
                 encode=codecs.CODEC_CONTACT_CREATE,
                 decode=codecs.CODEC_CONTACT,
+                options=options,
+            ),
+        )
+
+    async def create_contact_export(self, body: models.ContactExportCreate, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.ContactExport:
+        return cast(
+            models.ContactExport,
+            await self._transport.execute(
+                OPERATIONS["createContactExport"],
+                body=body,
+                encode=codecs.CODEC_CONTACT_EXPORT_CREATE,
+                decode=codecs.CODEC_CONTACT_EXPORT,
+                idempotency_key=idempotency_key,
+                options=options,
+            ),
+        )
+
+    async def create_contact_restore(self, body: models.CreateContactRestoreBodyObject, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            await self._transport.execute(
+                OPERATIONS["createContactRestore"],
+                body=body,
+                encode=codecs.CODEC_CREATE_CONTACT_RESTORE_BODY_OBJECT,
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                idempotency_key=idempotency_key,
+                options=options,
+            ),
+        )
+
+    async def create_field_job(self, body: models.FieldJobCreate, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            await self._transport.execute(
+                OPERATIONS["createFieldJob"],
+                body=body,
+                encode=codecs.CODEC_FIELD_JOB_CREATE,
+                decode=codecs.CODEC_FIELD_JOB,
+                idempotency_key=idempotency_key,
+                options=options,
+            ),
+        )
+
+    async def create_preference_link(self, contact_id: str, body: models.CreatePreferenceLinkBodyObject, *, options: RequestOptions | None = None) -> models.PreferenceLink:
+        return cast(
+            models.PreferenceLink,
+            await self._transport.execute(
+                OPERATIONS["createPreferenceLink"],
+                path=(contact_id,),
+                body=body,
+                encode=codecs.CODEC_CREATE_PREFERENCE_LINK_BODY_OBJECT,
+                decode=codecs.CODEC_PREFERENCE_LINK,
                 options=options,
             ),
         )
@@ -207,7 +531,86 @@ class AsyncContactsResource:
             ),
         )
 
-    async def list_contacts(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.ContactListResponse:
+    async def get_contact_export(self, export_id: str, *, options: RequestOptions | None = None) -> models.ContactExport:
+        return cast(
+            models.ContactExport,
+            await self._transport.execute(
+                OPERATIONS["getContactExport"],
+                path=(export_id,),
+                decode=codecs.CODEC_CONTACT_EXPORT,
+                options=options,
+            ),
+        )
+
+    async def get_contact_restore(self, restore_id: str, *, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            await self._transport.execute(
+                OPERATIONS["getContactRestore"],
+                path=(restore_id,),
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                options=options,
+            ),
+        )
+
+    async def get_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            await self._transport.execute(
+                OPERATIONS["getFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
+    async def list_contact_custom_field_history(self, contact_id: str, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.CustomFieldHistory:
+        return cast(
+            models.CustomFieldHistory,
+            await self._transport.execute(
+                OPERATIONS["listContactCustomFieldHistory"],
+                path=(contact_id,),
+                query={
+                    "limit": limit,
+                    "starting_after": starting_after,
+                },
+                decode=codecs.CODEC_CUSTOM_FIELD_HISTORY,
+                options=options,
+            ),
+        )
+
+    def list_contact_custom_field_history_iterate(self, contact_id: str, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> AsyncPaginator[models.CustomFieldRevision]:
+        return AsyncPaginator[models.CustomFieldRevision](
+            self._transport,
+            OPERATIONS["listContactCustomFieldHistory"],
+            path=(contact_id,),
+            query={
+                "limit": limit,
+                "starting_after": starting_after,
+            },
+            item_codec=codecs.CODEC_CUSTOM_FIELD_REVISION,
+            cursor_param="starting_after",
+            backward_cursor_param=None,
+            options=options,
+        )
+
+    async def list_contact_restore_results(self, restore_id: str, *, state: models.FieldJobResultState | str | NotGiven = NOT_GIVEN, after: int | NotGiven = NOT_GIVEN, limit: int | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.FieldJobResultList:
+        return cast(
+            models.FieldJobResultList,
+            await self._transport.execute(
+                OPERATIONS["listContactRestoreResults"],
+                path=(restore_id,),
+                query={
+                    "state": state,
+                    "after": after,
+                    "limit": limit,
+                },
+                decode=codecs.CODEC_FIELD_JOB_RESULT_LIST,
+                options=options,
+            ),
+        )
+
+    async def list_contacts(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, custom_fields: list[str] | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.ContactListResponse:
         return cast(
             models.ContactListResponse,
             await self._transport.execute(
@@ -222,13 +625,14 @@ class AsyncContactsResource:
                     "tag_id": tag_id,
                     "created_after": created_after,
                     "created_before": created_before,
+                    "custom_fields": custom_fields,
                 },
                 decode=codecs.CODEC_CONTACT_LIST_RESPONSE,
                 options=options,
             ),
         )
 
-    def list_contacts_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> AsyncPaginator[models.Contact]:
+    def list_contacts_iterate(self, *, limit: int | NotGiven = NOT_GIVEN, starting_after: str | NotGiven = NOT_GIVEN, ending_before: str | NotGiven = NOT_GIVEN, email: str | NotGiven = NOT_GIVEN, status: models.ListContactsStatus | str | NotGiven = NOT_GIVEN, engagement_tier: models.ListContactsEngagementTier | str | NotGiven = NOT_GIVEN, tag_id: str | NotGiven = NOT_GIVEN, created_after: datetime | NotGiven = NOT_GIVEN, created_before: datetime | NotGiven = NOT_GIVEN, custom_fields: list[str] | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> AsyncPaginator[models.Contact]:
         return AsyncPaginator[models.Contact](
             self._transport,
             OPERATIONS["listContacts"],
@@ -242,6 +646,7 @@ class AsyncContactsResource:
                 "tag_id": tag_id,
                 "created_after": created_after,
                 "created_before": created_before,
+                "custom_fields": custom_fields,
             },
             item_codec=codecs.CODEC_CONTACT,
             cursor_param="starting_after",
@@ -249,11 +654,74 @@ class AsyncContactsResource:
             options=options,
         )
 
+    async def list_field_job_results(self, job_id: str, *, state: models.FieldJobResultState | str | NotGiven = NOT_GIVEN, after: int | NotGiven = NOT_GIVEN, limit: int | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.FieldJobResultList:
+        return cast(
+            models.FieldJobResultList,
+            await self._transport.execute(
+                OPERATIONS["listFieldJobResults"],
+                path=(job_id,),
+                query={
+                    "state": state,
+                    "after": after,
+                    "limit": limit,
+                },
+                decode=codecs.CODEC_FIELD_JOB_RESULT_LIST,
+                options=options,
+            ),
+        )
+
     async def remove_contact_tag(self, contact_id: str, tag_id: str, *, options: RequestOptions | None = None) -> None:
         await self._transport.execute(
             OPERATIONS["removeContactTag"],
             path=(contact_id, tag_id,),
             options=options,
+        )
+
+    async def retry_field_job(self, job_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            await self._transport.execute(
+                OPERATIONS["retryFieldJob"],
+                path=(job_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
+        )
+
+    async def revise_contact_restore(self, restore_id: str, body: models.ContactRestorePlan, *, options: RequestOptions | None = None) -> models.ContactRestore:
+        return cast(
+            models.ContactRestore,
+            await self._transport.execute(
+                OPERATIONS["reviseContactRestore"],
+                path=(restore_id,),
+                body=body,
+                encode=codecs.CODEC_CONTACT_RESTORE_PLAN,
+                decode=codecs.CODEC_CONTACT_RESTORE,
+                options=options,
+            ),
+        )
+
+    async def search_contacts(self, body: models.ContactSearchRequest, *, options: RequestOptions | None = None) -> models.ContactListResponse:
+        return cast(
+            models.ContactListResponse,
+            await self._transport.execute(
+                OPERATIONS["searchContacts"],
+                body=body,
+                encode=codecs.CODEC_CONTACT_SEARCH_REQUEST,
+                decode=codecs.CODEC_CONTACT_LIST_RESPONSE,
+                options=options,
+            ),
+        )
+
+    async def undo_field_operation(self, operation_id: str, *, options: RequestOptions | None = None) -> models.FieldJob:
+        return cast(
+            models.FieldJob,
+            await self._transport.execute(
+                OPERATIONS["undoFieldOperation"],
+                path=(operation_id,),
+                decode=codecs.CODEC_FIELD_JOB,
+                options=options,
+            ),
         )
 
     async def unsubscribe_contact(self, contact_id: str, body: models.UnsubscribeContactBodyObject | None = None, *, options: RequestOptions | None = None) -> models.Contact:
@@ -269,12 +737,15 @@ class AsyncContactsResource:
             ),
         )
 
-    async def update_contact(self, contact_id: str, body: models.ContactUpdate, *, options: RequestOptions | None = None) -> models.Contact:
+    async def update_contact(self, contact_id: str, body: models.ContactUpdate, *, if_match: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.Contact:
         return cast(
             models.Contact,
             await self._transport.execute(
                 OPERATIONS["updateContact"],
                 path=(contact_id,),
+                query={
+                    "If-Match": if_match,
+                },
                 body=body,
                 encode=codecs.CODEC_CONTACT_UPDATE,
                 decode=codecs.CODEC_CONTACT,
@@ -282,12 +753,15 @@ class AsyncContactsResource:
             ),
         )
 
-    async def upsert_contact(self, email: str, body: models.ContactUpsert, *, options: RequestOptions | None = None) -> models.Contact:
+    async def upsert_contact(self, email: str, body: models.ContactUpsert, *, if_match: str | NotGiven = NOT_GIVEN, options: RequestOptions | None = None) -> models.Contact:
         return cast(
             models.Contact,
             await self._transport.execute(
                 OPERATIONS["upsertContact"],
                 path=(email,),
+                query={
+                    "If-Match": if_match,
+                },
                 body=body,
                 encode=codecs.CODEC_CONTACT_UPSERT,
                 decode=codecs.CODEC_CONTACT,
