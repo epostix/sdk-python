@@ -462,8 +462,8 @@ CODEC_CONTACT: Codec = ModelCodec(
         FieldSpec("tags", "tags", lambda: ArrayCodec(lambda: CODEC_TAG), True, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
         FieldSpec("campaigns_received_count", "campaigns_received_count", lambda: PASSTHROUGH, False, False),
-        FieldSpec("custom_field_sources", "custom_field_sources", lambda: CODEC_CUSTOM_FIELD_SOURCES, False, False),
-        FieldSpec("custom_fields", "custom_fields", lambda: CODEC_CUSTOM_FIELD_VALUES, False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
         FieldSpec("last_activity_at", "last_activity_at", lambda: DATETIME, False, True),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
         FieldSpec("status_changed_at", "status_changed_at", lambda: DATETIME, False, True),
@@ -476,10 +476,10 @@ CODEC_CONTACT_CREATE: Codec = ModelCodec(
     models.ContactCreate,
     (
         FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
-        FieldSpec("custom_field_sources", "custom_field_sources", lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITES, False, False),
-        FieldSpec("custom_fields", "custom_fields", lambda: CODEC_CUSTOM_FIELD_VALUES, False, False),
-        FieldSpec("custom_fields_add", "custom_fields_add", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
-        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
         FieldSpec("tag_ids", "tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
     ),
@@ -952,10 +952,10 @@ CODEC_CONTACT_UPDATE: Codec = ModelCodec(
     models.ContactUpdate,
     (
         FieldSpec("add_tag_ids", "add_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
-        FieldSpec("custom_field_sources", "custom_field_sources", lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITES, False, False),
-        FieldSpec("custom_fields", "custom_fields", lambda: CODEC_CUSTOM_FIELD_VALUES, False, False),
-        FieldSpec("custom_fields_add", "custom_fields_add", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
-        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
         FieldSpec("remove_tag_ids", "remove_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("tag_ids", "tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
@@ -965,10 +965,10 @@ CODEC_CONTACT_UPSERT: Codec = ModelCodec(
     models.ContactUpsert,
     (
         FieldSpec("add_tag_ids", "add_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
-        FieldSpec("custom_field_sources", "custom_field_sources", lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITES, False, False),
-        FieldSpec("custom_fields", "custom_fields", lambda: CODEC_CUSTOM_FIELD_VALUES, False, False),
-        FieldSpec("custom_fields_add", "custom_fields_add", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
-        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
         FieldSpec("remove_tag_ids", "remove_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("tag_ids", "tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
@@ -1135,11 +1135,6 @@ CODEC_CUSTOM_FIELD_LIST_RESPONSE: Codec = ModelCodec(
         FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
     ),
 )
-CODEC_CUSTOM_FIELD_MEMBERSHIP: Codec = ModelCodec(
-    models.CustomFieldMembership,
-    (
-    ),
-)
 CODEC_CUSTOM_FIELD_OPTION: Codec = ModelCodec(
     models.CustomFieldOption,
     (
@@ -1207,22 +1202,12 @@ CODEC_CUSTOM_FIELD_SOURCE: Codec = ModelCodec(
         FieldSpec("stale", "stale", lambda: PASSTHROUGH, True, True),
     ),
 )
-CODEC_CUSTOM_FIELD_SOURCES: Codec = ModelCodec(
-    models.CustomFieldSources,
-    (
-    ),
-)
 CODEC_CUSTOM_FIELD_SOURCE_WRITE: Codec = ModelCodec(
     models.CustomFieldSourceWrite,
     (
         FieldSpec("observed_at", "observed_at", lambda: DATETIME, False, False),
         FieldSpec("ownership_version", "ownership_version", lambda: PASSTHROUGH, False, False),
         FieldSpec("revision", "revision", lambda: PASSTHROUGH, False, False),
-    ),
-)
-CODEC_CUSTOM_FIELD_SOURCE_WRITES: Codec = ModelCodec(
-    models.CustomFieldSourceWrites,
-    (
     ),
 )
 CODEC_CUSTOM_FIELD_UPDATE: Codec = ModelCodec(
@@ -1246,11 +1231,6 @@ CODEC_CUSTOM_FIELD_USAGE: Codec = ModelCodec(
         FieldSpec("retained_limit", "retained_limit", lambda: PASSTHROUGH, True, False),
         FieldSpec("warning", "warning", lambda: PASSTHROUGH, True, False),
         FieldSpec("warning_percent", "warning_percent", lambda: PASSTHROUGH, True, False),
-    ),
-)
-CODEC_CUSTOM_FIELD_VALUES: Codec = ModelCodec(
-    models.CustomFieldValues,
-    (
     ),
 )
 CODEC_DNS_RECORD: Codec = ModelCodec(
@@ -1531,9 +1511,9 @@ CODEC_FIELD_JOB_ITEM: Codec = ModelCodec(
     models.FieldJobItem,
     (
         FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, False, False),
-        FieldSpec("custom_fields", "custom_fields", lambda: CODEC_CUSTOM_FIELD_VALUES, False, False),
-        FieldSpec("custom_fields_add", "custom_fields_add", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
-        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: CODEC_CUSTOM_FIELD_MEMBERSHIP, False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("email", "email", lambda: PASSTHROUGH, False, False),
     ),
 )

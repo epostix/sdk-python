@@ -1917,11 +1917,6 @@ class CustomFieldListResponse(Model):
 
 
 @dataclass
-class CustomFieldMembership(Model):
-    pass
-
-
-@dataclass
 class CustomFieldOption(Model):
     id: str
     key: str
@@ -1982,20 +1977,10 @@ class CustomFieldSource(Model):
 
 
 @dataclass
-class CustomFieldSources(Model):
-    pass
-
-
-@dataclass
 class CustomFieldSourceWrite(Model):
     observed_at: datetime | NotGiven = NOT_GIVEN
     ownership_version: int | NotGiven = NOT_GIVEN
     revision: int | NotGiven = NOT_GIVEN
-
-
-@dataclass
-class CustomFieldSourceWrites(Model):
-    pass
 
 
 @dataclass
@@ -2017,11 +2002,6 @@ class CustomFieldUsage(Model):
     retained_limit: int
     warning: bool
     warning_percent: int
-
-
-@dataclass
-class CustomFieldValues(Model):
-    pass
 
 
 @dataclass
@@ -2774,6 +2754,14 @@ class WebhookUpdateRequest(Model):
     domain_ids: list[str] | NotGiven = NOT_GIVEN
     events: list[WebhookEventType | str] | NotGiven = NOT_GIVEN
     url: str | NotGiven = NOT_GIVEN
+
+CustomFieldMembership: TypeAlias = JsonValue
+
+CustomFieldSources: TypeAlias = dict[str, CustomFieldSource]
+
+CustomFieldSourceWrites: TypeAlias = dict[str, CustomFieldSourceWrite]
+
+CustomFieldValues: TypeAlias = JsonValue
 
 PermissionGrant: TypeAlias = str
 
