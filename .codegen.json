@@ -1,23 +1,25 @@
 {
   "generator": "epostix-codegen",
   "spec": {
-    "raw_sha256": "54379af3745df1d6ff6e25c0a00105eefcc7887a70aaf39db0998e3ffce4a8a7",
-    "contract_sha256": "8bf52ce46c813c19a334353438be0aa57e581a6b4a81fa6c03ccb6c8c36d47e0"
+    "raw_sha256": "30b7669e4008412a4391da7630943648ace16a7e4375ca0dfd99fd552a5346b5",
+    "contract_sha256": "043858ab1893435aaad37a01cad3857e5d8fc6a2ba23cc8e7aef6793f8d4832c"
   },
-  "ir_sha256": "b6ce8bbe98f47fad49e3c929de5d8094da77a2144ec228074cbb5dc87fcb1193",
+  "ir_sha256": "8d8cc41c9248c3e47546966a2b79922e1251eacad4f3f96217c6421c23167b54",
   "files": {
-    "epostix/_generated/models.py": "c4136a675f0e16196f56b7953298282e5fb7ab24fa89075ecab4f261d9b395ff",
-    "epostix/models.py": "83822bc6669a34bc59426573aca0611a5bad4ebfac538b708a0d45013034b4d9",
-    "epostix/_generated/codecs.py": "bdb7606fef375e534fc8619938e90e268a7a952ff1f0e943e9453882fe46df14",
-    "epostix/_generated/operations.py": "547b7896baea9dafd21f6ce4e7794f07e7e0cb8e93833a168f463245356ea963",
+    "epostix/_generated/models.py": "f6a9071d077742257d27e2e09caceeadaf2bfdda511029a7e4d963dcf9a164e8",
+    "epostix/models.py": "12f6da3f6697c9b3362e68ced5828bd3ea9c4d45bab2dd222c7e0188a9ef6f79",
+    "epostix/_generated/codecs.py": "87e77d0f0428042e687a0275d9248ee2caef2f56933d4d4b1600c7820395404f",
+    "epostix/_generated/operations.py": "90c8367293a434fad6b19858a9ee365a3e4af7335931a020d63791f37a57b1d8",
     "epostix/_generated/resources/analytics.py": "3bb7c5464b1f8dbc83eaa408db8b2da660599545a9b0b88cc6e327ef44e910e1",
-    "epostix/_generated/resources/api_keys.py": "514a460940e59e8bc91af1554e08c9cc9c827b40630e5014c302969f3183dfba",
+    "epostix/_generated/resources/api_keys.py": "8ea7d4cfdab1b191f2a1f5c8e7828cba845f8cabf64e4a1ab685e8a1bb1639cb",
     "epostix/_generated/resources/attachments.py": "e87758a7f2957a7093f173d6d701a692e7915117ed029fd2276a7bd7815f7ae8",
     "epostix/_generated/resources/broadcasts.py": "e756cfb53034d502cc767f167ee5c872816231ba86a4901ac992a8bc408b4534",
-    "epostix/_generated/resources/contacts.py": "757ed6ca3e5140954b675d324c8d4f8c1ca9d592205cae2b62ab1ab5af22b9e2",
-    "epostix/_generated/resources/domains.py": "eb961f7a3c46c9ac6f0a2a81ec38163ddb24816344083aa1cb6697fed33011bf",
-    "epostix/_generated/resources/emails.py": "1a9dfe9c838d6eb31dc5f505b14c9a4f5fbdba128a4c476688cd597944dea330",
-    "epostix/_generated/resources/events.py": "0fc1e45b2c6ed11e846d9e6413cd4184e7852a2299b1460717e62536c9738a14",
+    "epostix/_generated/resources/contact_events.py": "148c19d703f13af6221b0d92d852695c43bfad6a48651bd52975fa635de30e39",
+    "epostix/_generated/resources/contacts.py": "b26185ed72e2c1625b9fc42f0cbf34ccad364c49d0c5dbd180e73ab8683da41f",
+    "epostix/_generated/resources/custom_fields.py": "5c17d0b5ed53abc5e5636042d894ae844df4e506572c775c04eb14320ca7f339",
+    "epostix/_generated/resources/domains.py": "c39729d074889a8b61fd3497d017118bb2c7f20bfbc651c28c6c4b2cab1deb8f",
+    "epostix/_generated/resources/emails.py": "ef8cb52b7f423e4072a08ba36061fc48ae7d5a9cb7b694194f3e37c8cf9e8b6f",
+    "epostix/_generated/resources/events.py": "e4ece2c74076ba4ec2783157c94170f6e05f33ba7d5418eeeba9600fff9770a5",
     "epostix/_generated/resources/inbound.py": "75e8a5b18195051d60cea5fd972c48a5580921c7b3511d2c90e25f048df09b83",
     "epostix/_generated/resources/suppressions.py": "38d60c29befe9259ad5bb160f6959e2140ac696b31d6e58b1d132372c9672dc7",
     "epostix/_generated/resources/tags.py": "9fd18587e35a1b09949808210bb91812c859b9e28e7f7cc5794adadcec29ca4d",
@@ -25,7 +27,7 @@
     "epostix/_generated/resources/templates_versions.py": "a9ccd5054204147eb35cb0fb107fd038cdc2658afc80ce725efe0ca3ed6dcca1",
     "epostix/_generated/resources/webhooks.py": "4a44e89fceaf0e7687c214815b3939d532be835c955a92001945b259081b9d28",
     "epostix/_generated/resources/webhooks_logs.py": "bd09bf857b311d080cdf09533a85b098512d09681c3401f96c89ff9b285f8d84",
-    "epostix/_generated/resources/__init__.py": "8242f142db2e5367c72f73f140e25b5c2eff97ac7af2c54c97d594c2232d68f4",
+    "epostix/_generated/resources/__init__.py": "3a865503141001db8265b7e541731958a770944617d81c235080d695ba3b6d75",
     "epostix/_generated/__init__.py": "64747d64d6dc44e816b417cd4dd4f9d50643c3ef1f2931d6dc1fa2d6396e87ef"
   }
 }

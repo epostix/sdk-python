@@ -13,7 +13,8 @@ from ._generated.resources import build_async_resources, build_resources
 from ._generated.resources.analytics import AnalyticsResource, AsyncAnalyticsResource
 from ._generated.resources.api_keys import ApiKeysResource, AsyncApiKeysResource
 from ._generated.resources.broadcasts import AsyncBroadcastsResource, BroadcastsResource
-from ._generated.resources.contacts import AsyncContactsResource, ContactsResource
+from ._generated.resources.contact_events import AsyncContactEventsResource, ContactEventsResource
+from ._generated.resources.custom_fields import AsyncCustomFieldsResource, CustomFieldsResource
 from ._generated.resources.domains import AsyncDomainsResource, DomainsResource
 from ._generated.resources.emails import AsyncEmailsResource, EmailsResource
 from ._generated.resources.events import AsyncEventsResource, EventsResource
@@ -31,8 +32,10 @@ from ._transport import (
 )
 from .overrides import (
     AsyncAttachmentsResource,
+    AsyncContactsResource,
     AsyncInboundResource,
     AttachmentsResource,
+    ContactsResource,
     InboundResource,
 )
 
@@ -40,7 +43,7 @@ PRODUCTION_BASE_URL = "https://api.epostix.com/v1"
 STAGING_BASE_URL = "https://api.staging.epostix.com/v1"
 SANDBOX_DOMAIN = "epostix.dev"
 DEDUPLICATION_SCOPE = "api_key + environment + method + path + key, 24h"
-USER_AGENT = "epostix-python/1.3.0"
+USER_AGENT = "epostix-python/1.4.0"
 
 KeyEnvironment: TypeAlias = Literal["live", "test", "unrecognized"]
 
@@ -124,7 +127,9 @@ class Epostix:
         self.api_keys: ApiKeysResource = resources.api_keys
         self.attachments = AttachmentsResource(self._transport)
         self.broadcasts: BroadcastsResource = resources.broadcasts
-        self.contacts: ContactsResource = resources.contacts
+        self.contact_events: ContactEventsResource = resources.contact_events
+        self.contacts = ContactsResource(self._transport)
+        self.custom_fields: CustomFieldsResource = resources.custom_fields
         self.domains: DomainsResource = resources.domains
         self.emails: EmailsResource = resources.emails
         self.events: EventsResource = resources.events
@@ -206,7 +211,9 @@ class AsyncEpostix:
         self.api_keys: AsyncApiKeysResource = resources.api_keys
         self.attachments = AsyncAttachmentsResource(self._transport)
         self.broadcasts: AsyncBroadcastsResource = resources.broadcasts
-        self.contacts: AsyncContactsResource = resources.contacts
+        self.contact_events: AsyncContactEventsResource = resources.contact_events
+        self.contacts = AsyncContactsResource(self._transport)
+        self.custom_fields: AsyncCustomFieldsResource = resources.custom_fields
         self.domains: AsyncDomainsResource = resources.domains
         self.emails: AsyncEmailsResource = resources.emails
         self.events: AsyncEventsResource = resources.events

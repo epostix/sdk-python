@@ -128,13 +128,14 @@ class EmailsResource:
             options=options,
         )
 
-    def resend_email(self, email_id: str, *, options: RequestOptions | None = None) -> models.Email:
+    def resend_email(self, email_id: str, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.Email:
         return cast(
             models.Email,
             self._transport.execute(
                 OPERATIONS["resendEmail"],
                 path=(email_id,),
                 decode=codecs.CODEC_EMAIL,
+                idempotency_key=idempotency_key,
                 options=options,
             ),
         )
@@ -295,13 +296,14 @@ class AsyncEmailsResource:
             options=options,
         )
 
-    async def resend_email(self, email_id: str, *, options: RequestOptions | None = None) -> models.Email:
+    async def resend_email(self, email_id: str, *, idempotency_key: str | None = None, options: RequestOptions | None = None) -> models.Email:
         return cast(
             models.Email,
             await self._transport.execute(
                 OPERATIONS["resendEmail"],
                 path=(email_id,),
                 decode=codecs.CODEC_EMAIL,
+                idempotency_key=idempotency_key,
                 options=options,
             ),
         )

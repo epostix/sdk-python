@@ -32,11 +32,18 @@ class APIErrorType(str, Enum):
     API_KEY_IP_RESTRICTED = "api_key_ip_restricted"
     DOMAIN_SCOPE_RESTRICTED = "domain_scope_restricted"
     WORKSPACE_SUSPENDED = "workspace_suspended"
+    WORKSPACE_INACTIVE = "workspace_inactive"
     TEST_MODE_RESTRICTED = "test_mode_restricted"
     DOMAIN_NOT_FOUND = "domain_not_found"
     DOMAIN_NOT_VERIFIED = "domain_not_verified"
+    DOMAIN_REVIEW_PENDING = "domain_review_pending"
+    DOMAIN_REVIEW_REJECTED = "domain_review_rejected"
     INVALID_FROM_ADDRESS = "invalid_from_address"
     DUPLICATE_DETECTED = "duplicate_detected"
+    CONTACT_ERASED = "contact_erased"
+    CONTACT_ARCHIVED = "contact_archived"
+    CONTACT_NOT_FOUND = "contact_not_found"
+    CONSENT_REQUIRED = "consent_required"
     INVALID_SCHEDULE = "invalid_schedule"
     EMAIL_NOT_CANCELLABLE = "email_not_cancellable"
     BATCH_TOO_LARGE = "batch_too_large"
@@ -51,9 +58,26 @@ class APIErrorType(str, Enum):
     MONTHLY_QUOTA_EXCEEDED = "monthly_quota_exceeded"
     IDEMPOTENCY_CONFLICT = "idempotency_conflict"
     IDEMPOTENCY_IN_PROGRESS = "idempotency_in_progress"
+    PREVIOUSLY_ACCEPTED_RESULT_EXPIRED = "previously_accepted_result_expired"
+    TRANSACTIONAL_SEND_REFUSED = "transactional_send_refused"
     API_KEY_IN_USE = "api_key_in_use"
     WEBHOOK_LIMIT_REACHED = "webhook_limit_reached"
     WEBHOOK_URL_NOT_ALLOWED = "webhook_url_not_allowed"
+    CUSTOM_FIELD_CALCULATING = "custom_field_calculating"
+    CUSTOM_FIELD_LIMIT_REACHED = "custom_field_limit_reached"
+    CUSTOM_FIELD_STATE_CONFLICT = "custom_field_state_conflict"
+    CONTACT_EVENT_LIMIT_REACHED = "contact_event_limit_reached"
+    CONTACT_EVENT_STATE_CONFLICT = "contact_event_state_conflict"
+    FIELD_JOB_STATE_CONFLICT = "field_job_state_conflict"
+    EXPORT_NOT_READY = "export_not_ready"
+    EXPORT_EXPIRED = "export_expired"
+    EXPORT_ACCESS_REVOKED = "export_access_revoked"
+    RESTORE_PACKAGE_INVALID = "restore_package_invalid"
+    RESTORE_MAPPING_CONFLICT = "restore_mapping_conflict"
+    PREDICATE_BROKEN = "predicate_broken"
+    DEPENDENCY_CONFLICT = "dependency_conflict"
+    PRECONDITION_FAILED = "precondition_failed"
+    PRECONDITION_REQUIRED = "precondition_required"
     INTERNAL_ERROR = "internal_error"
     SERVICE_UNAVAILABLE = "service_unavailable"
 
@@ -115,6 +139,7 @@ class BounceReason(str, Enum):
     CONTENT = "content"
     AUTHENTICATION = "authentication"
     SENDER_ADDRESS = "sender_address"
+    DOMAIN_UNREACHABLE = "domain_unreachable"
     UNCLASSIFIED = "unclassified"
 
     __str__ = str.__str__
@@ -123,6 +148,7 @@ class BounceReason(str, Enum):
 class BounceSource(str, Enum):
     SMTP = "smtp"
     NDR = "ndr"
+    SUPPRESSION_LIST = "suppression_list"
 
     __str__ = str.__str__
 
@@ -138,6 +164,35 @@ class BroadcastStatus(str, Enum):
     __str__ = str.__str__
 
 
+class ConnectorCapability(str, Enum):
+    CONTACTS_READ = "contacts_read"
+    CONTACTS_MANAGE = "contacts_manage"
+    CUSTOM_FIELDS_READ = "custom_fields_read"
+    SENDING = "sending"
+    EMAIL_STATUS = "email_status"
+    EMAIL_TRIGGERS = "email_triggers"
+    CONTACT_TRIGGERS = "contact_triggers"
+
+    __str__ = str.__str__
+
+
+class ConsentSource(str, Enum):
+    API = "api"
+    DASHBOARD = "dashboard"
+    IMPORT = "import"
+    BULK_OPERATION = "bulk_operation"
+    SMTP = "smtp"
+    UNSUBSCRIBE_LINK = "unsubscribe_link"
+    ONE_CLICK = "one_click"
+    MAILTO = "mailto"
+    FEEDBACK_LOOP = "feedback_loop"
+    BOUNCE = "bounce"
+    CLEANUP = "cleanup"
+    OPERATOR = "operator"
+
+    __str__ = str.__str__
+
+
 class ContactEngagementTier(str, Enum):
     NO_DATA = "no_data"
     NEW = "new"
@@ -145,6 +200,194 @@ class ContactEngagementTier(str, Enum):
     AT_RISK = "at_risk"
     INACTIVE = "inactive"
     COLD = "cold"
+
+    __str__ = str.__str__
+
+
+class ContactEventBatchEnvironment(str, Enum):
+    LIVE = "live"
+    TEST = "test"
+
+    __str__ = str.__str__
+
+
+class ContactEventCoverageDeclarationKind(str, Enum):
+    GAP = "gap"
+    BACKFILL = "backfill"
+
+    __str__ = str.__str__
+
+
+class ContactEventCoverageEnvironment(str, Enum):
+    LIVE = "live"
+    TEST = "test"
+
+    __str__ = str.__str__
+
+
+class ContactEventCoverageRecordKind(str, Enum):
+    ACTIVATION = "activation"
+    DEACTIVATION = "deactivation"
+    GAP = "gap"
+    BACKFILL = "backfill"
+
+    __str__ = str.__str__
+
+
+class ContactEventPropertyType(str, Enum):
+    SHORT_TEXT = "short_text"
+    LONG_TEXT = "long_text"
+    INTEGER = "integer"
+    DECIMAL = "decimal"
+    BOOLEAN = "boolean"
+    DATE = "date"
+    DATETIME = "datetime"
+    URL = "url"
+    SCALAR_LIST = "scalar_list"
+    OBJECT = "object"
+    REPEATABLE_OBJECT = "repeatable_object"
+
+    __str__ = str.__str__
+
+
+class ContactEventRejectionCode(str, Enum):
+    INVALID_EVENT = "invalid_event"
+    PAYLOAD_TOO_LARGE = "payload_too_large"
+    SCHEMA_NOT_FOUND = "schema_not_found"
+    SCHEMA_ARCHIVED = "schema_archived"
+    SCHEMA_NOT_ALLOWED = "schema_not_allowed"
+    CONTACT_NOT_FOUND = "contact_not_found"
+    CONTACT_ERASED = "contact_erased"
+    OCCURRED_IN_FUTURE = "occurred_in_future"
+    OCCURRED_TOO_LONG_AGO = "occurred_too_long_ago"
+    INVALID_PROPERTY = "invalid_property"
+    UNKNOWN_PROPERTY = "unknown_property"
+    MISSING_PROPERTY = "missing_property"
+    IDEMPOTENCY_CONFLICT = "idempotency_conflict"
+
+    __str__ = str.__str__
+
+
+class ContactEventResultOutcome(str, Enum):
+    ACCEPTED = "accepted"
+    DUPLICATE = "duplicate"
+    REJECTED = "rejected"
+
+    __str__ = str.__str__
+
+
+class ContactEventSchemaGrantSubjectKind(str, Enum):
+    ROLE = "role"
+    API_KEY = "api_key"
+
+    __str__ = str.__str__
+
+
+class ContactEventSchemaState(str, Enum):
+    ACTIVE = "active"
+    ARCHIVED = "archived"
+
+    __str__ = str.__str__
+
+
+class ContactExportFormat(str, Enum):
+    SPREADSHEET_CSV = "spreadsheet_csv"
+    PACKAGE = "package"
+
+    __str__ = str.__str__
+
+
+class ContactFieldsChangedEventDataActivation(str, Enum):
+    DATA_ONLY = "data_only"
+    ACTIVATE = "activate"
+
+    __str__ = str.__str__
+
+
+class ContactPackageFieldOwnerKind(str, Enum):
+    WORKSPACE = "workspace"
+    API_KEY = "api_key"
+
+    __str__ = str.__str__
+
+
+class ContactPredicateField(str, Enum):
+    EMAIL = "email"
+    NAME = "name"
+    STATUS = "status"
+    SOURCE = "source"
+    ENGAGEMENT_TIER = "engagement_tier"
+    TAG = "tag"
+    CREATED_AT = "created_at"
+    LAST_ACTIVITY_AT = "last_activity_at"
+    CAMPAIGNS_RECEIVED_COUNT = "campaigns_received_count"
+    CUSTOM_FIELD = "custom_field"
+
+    __str__ = str.__str__
+
+
+class ContactPredicateMatch(str, Enum):
+    ALL = "all"
+    ANY = "any"
+
+    __str__ = str.__str__
+
+
+class ContactPredicateOperator(str, Enum):
+    EQ = "eq"
+    NEQ = "neq"
+    CONTAINS = "contains"
+    NOT_CONTAINS = "not_contains"
+    STARTS_WITH = "starts_with"
+    ENDS_WITH = "ends_with"
+    IS_EMPTY = "is_empty"
+    IS_NOT_EMPTY = "is_not_empty"
+    ANY_OF = "any_of"
+    ALL_OF = "all_of"
+    NONE_OF = "none_of"
+    GT = "gt"
+    GTE = "gte"
+    LT = "lt"
+    LTE = "lte"
+    BETWEEN = "between"
+    WITHIN_LAST = "within_last"
+    WITHIN_NEXT = "within_next"
+    NEVER = "never"
+    ON = "on"
+    IS_SET = "is_set"
+    IS_NOT_SET = "is_not_set"
+    IS_TRUE = "is_true"
+    IS_FALSE = "is_false"
+    ANNIVERSARY_WITHIN = "anniversary_within"
+    IS_STALE = "is_stale"
+    COUNT_EQ = "count_eq"
+    COUNT_GT = "count_gt"
+    COUNT_LT = "count_lt"
+    COUNT_BETWEEN = "count_between"
+
+    __str__ = str.__str__
+
+
+class ContactPredicateWindowObjectUnit(str, Enum):
+    HOURS = "hours"
+    DAYS = "days"
+    WEEKS = "weeks"
+    MONTHS = "months"
+
+    __str__ = str.__str__
+
+
+class ContactRestoreFieldAction(str, Enum):
+    MAP = "map"
+    CREATE = "create"
+    SKIP = "skip"
+
+    __str__ = str.__str__
+
+
+class ContactSearchRequestSortOrder(str, Enum):
+    ASC = "asc"
+    DESC = "desc"
 
     __str__ = str.__str__
 
@@ -164,6 +407,105 @@ class ContactStatus(str, Enum):
     SUBSCRIBED = "subscribed"
     UNSUBSCRIBED = "unsubscribed"
     CLEANED = "cleaned"
+    BOUNCED = "bounced"
+
+    __str__ = str.__str__
+
+
+class ContactStatusChangedEventDataPreviousStatus(str, Enum):
+    SUBSCRIBED = "subscribed"
+    UNSUBSCRIBED = "unsubscribed"
+    CLEANED = "cleaned"
+    BOUNCED = "bounced"
+
+    __str__ = str.__str__
+
+
+class ContactStatusChangedEventDataStatus(str, Enum):
+    SUBSCRIBED = "subscribed"
+    UNSUBSCRIBED = "unsubscribed"
+    CLEANED = "cleaned"
+    BOUNCED = "bounced"
+
+    __str__ = str.__str__
+
+
+class CustomFieldActorKind(str, Enum):
+    USER = "user"
+    API_KEY = "api_key"
+    RECIPIENT = "recipient"
+
+    __str__ = str.__str__
+
+
+class CustomFieldChangeSource(str, Enum):
+    DASHBOARD = "dashboard"
+    API = "api"
+    IMPORT = "import"
+    FORM = "form"
+
+    __str__ = str.__str__
+
+
+class CustomFieldGrantSubjectKind(str, Enum):
+    ROLE = "role"
+    API_KEY = "api_key"
+
+    __str__ = str.__str__
+
+
+class CustomFieldKind(str, Enum):
+    STORED = "stored"
+    DERIVED = "derived"
+
+    __str__ = str.__str__
+
+
+class CustomFieldLifecycle(str, Enum):
+    ACTIVE = "active"
+    ARCHIVED = "archived"
+    PENDING_DELETE = "pending_delete"
+
+    __str__ = str.__str__
+
+
+class CustomFieldOperation(str, Enum):
+    UPDATE = "update"
+    ARCHIVE = "archive"
+    RESTORE = "restore"
+    ADD_OPTION = "add_option"
+    UPDATE_OPTION = "update_option"
+    RETIRE_OPTION = "retire_option"
+    REORDER_OPTIONS = "reorder_options"
+    ADD_CHILD = "add_child"
+
+    __str__ = str.__str__
+
+
+class CustomFieldPreset(str, Enum):
+    COUNTRY = "country"
+    LANGUAGE = "language"
+    TIMEZONE = "timezone"
+    PHONE = "phone"
+
+    __str__ = str.__str__
+
+
+class CustomFieldType(str, Enum):
+    SHORT_TEXT = "short_text"
+    LONG_TEXT = "long_text"
+    INTEGER = "integer"
+    DECIMAL = "decimal"
+    BOOLEAN = "boolean"
+    DATE = "date"
+    DATETIME = "datetime"
+    BIRTHDAY = "birthday"
+    SINGLE_SELECT = "single_select"
+    MULTISELECT = "multiselect"
+    URL = "url"
+    SCALAR_LIST = "scalar_list"
+    OBJECT = "object"
+    REPEATABLE_OBJECT = "repeatable_object"
 
     __str__ = str.__str__
 
@@ -224,6 +566,28 @@ class EmailBatchResultStatus(str, Enum):
     __str__ = str.__str__
 
 
+class EmailCancellationObjectReason(str, Enum):
+    CANCELLED_BY_REQUEST = "cancelled_by_request"
+    RECIPIENT_SUPPRESSED = "recipient_suppressed"
+    RECIPIENT_COMPLAINED = "recipient_complained"
+    RECIPIENT_UNSUBSCRIBED = "recipient_unsubscribed"
+    RECIPIENT_CLEANED = "recipient_cleaned"
+    EXPIRED_UNSENT = "expired_unsent"
+
+    __str__ = str.__str__
+
+
+class EmailCancellationReason(str, Enum):
+    CANCELLED_BY_REQUEST = "cancelled_by_request"
+    RECIPIENT_SUPPRESSED = "recipient_suppressed"
+    RECIPIENT_COMPLAINED = "recipient_complained"
+    RECIPIENT_UNSUBSCRIBED = "recipient_unsubscribed"
+    RECIPIENT_CLEANED = "recipient_cleaned"
+    EXPIRED_UNSENT = "expired_unsent"
+
+    __str__ = str.__str__
+
+
 class EmailFailureFault(str, Enum):
     RECIPIENT = "recipient"
     SENDER = "sender"
@@ -244,6 +608,7 @@ class EmailFailureReason(str, Enum):
     SENDING_RESTRICTED = "sending_restricted"
     PLATFORM_ERROR = "platform_error"
     NOT_DELIVERED = "not_delivered"
+    CONTACT_LIMIT_EXCEEDED = "contact_limit_exceeded"
 
     __str__ = str.__str__
 
@@ -251,6 +616,13 @@ class EmailFailureReason(str, Enum):
 class EmailMode(str, Enum):
     LIVE = "live"
     TEST = "test"
+
+    __str__ = str.__str__
+
+
+class EmailPurpose(str, Enum):
+    TRANSACTIONAL = "transactional"
+    MARKETING = "marketing"
 
     __str__ = str.__str__
 
@@ -278,8 +650,10 @@ class EventType(str, Enum):
     EMAIL_CANCELLED = "email.cancelled"
     EMAIL_RECEIVED = "email.received"
     EMAIL_RETURN_PATH_REPLY = "email.return_path_reply"
+    EMAIL_ADDRESS_CHANGED = "email.address_changed"
     DOMAIN_VERIFIED = "domain.verified"
     DOMAIN_VERIFICATION_FAILED = "domain.verification_failed"
+    DOMAIN_RECORDS_DRIFTED = "domain.records_drifted"
     TRACKING_DOMAIN_VERIFIED = "tracking_domain.verified"
     TRACKING_DOMAIN_VERIFICATION_FAILED = "tracking_domain.verification_failed"
     CAMPAIGN_STARTED = "campaign.started"
@@ -290,9 +664,53 @@ class EventType(str, Enum):
     CAMPAIGN_AUTO_PAUSED = "campaign.auto_paused"
     CONTACT_STATUS_CHANGED = "contact.status_changed"
     CONTACT_IMPORT_COMPLETED = "contact.import_completed"
+    CONTACT_FIELDS_CHANGED = "contact.fields_changed"
     SUPPRESSION_CREATED = "suppression.created"
     SUPPRESSION_REMOVED = "suppression.removed"
     WEBHOOK_TEST = "webhook.test"
+
+    __str__ = str.__str__
+
+
+class FieldActivation(str, Enum):
+    DATA_ONLY = "data_only"
+    ACTIVATE = "activate"
+
+    __str__ = str.__str__
+
+
+class FieldJobKind(str, Enum):
+    FIELD_CHANGE = "field_change"
+    FIELD_UNDO = "field_undo"
+    CONTACT_RESTORE = "contact_restore"
+
+    __str__ = str.__str__
+
+
+class FieldJobResultState(str, Enum):
+    PENDING = "pending"
+    APPLIED = "applied"
+    FAILED = "failed"
+    CONFLICTED = "conflicted"
+    SKIPPED = "skipped"
+    UNDONE = "undone"
+    UNDO_CONFLICTED = "undo_conflicted"
+
+    __str__ = str.__str__
+
+
+class FieldJobStatus(str, Enum):
+    VALIDATING = "validating"
+    READY = "ready"
+    QUEUED = "queued"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    PARTIAL = "partial"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+    CONFLICTED = "conflicted"
+    UNDOING = "undoing"
+    UNDONE = "undone"
 
     __str__ = str.__str__
 
@@ -320,6 +738,13 @@ class GetAnalyticsTimeseriesPurpose(str, Enum):
     __str__ = str.__str__
 
 
+class IntegrationContextApiKeyObjectEnvironment(str, Enum):
+    LIVE = "live"
+    TEST = "test"
+
+    __str__ = str.__str__
+
+
 class ListContactsEngagementTier(str, Enum):
     NO_DATA = "no_data"
     NEW = "new"
@@ -335,6 +760,7 @@ class ListContactsStatus(str, Enum):
     SUBSCRIBED = "subscribed"
     UNSUBSCRIBED = "unsubscribed"
     CLEANED = "cleaned"
+    BOUNCED = "bounced"
 
     __str__ = str.__str__
 
@@ -390,13 +816,46 @@ class ListWebhookLogsStatus(str, Enum):
     __str__ = str.__str__
 
 
+class MailboxProvider(str, Enum):
+    GMAIL = "gmail"
+    MICROSOFT = "microsoft"
+    YAHOO = "yahoo"
+    APPLE = "apple"
+    PROTON = "proton"
+    ZOHO = "zoho"
+    GMX = "gmx"
+    WP = "wp"
+    ONET = "onet"
+    INTERIA = "interia"
+    MAILRU = "mailru"
+    YANDEX = "yandex"
+    ORANGE = "orange"
+    FREE = "free"
+    SFR = "sfr"
+    LAPOSTE = "laposte"
+    TONLINE = "tonline"
+    SEZNAM = "seznam"
+    ITALIAONLINE = "italiaonline"
+    COMCAST = "comcast"
+    OTHER = "other"
+
+    __str__ = str.__str__
+
+
 class PermissionScope(str, Enum):
     SENDING = "sending"
     EMAILS_READ = "emails:read"
+    DOMAINS_READ = "domains:read"
     DOMAINS_MANAGE = "domains:manage"
+    CONTACTS_READ = "contacts:read"
     CONTACTS_MANAGE = "contacts:manage"
+    CONTACTS_EXPORT = "contacts:export"
+    CUSTOM_FIELDS_READ = "custom-fields:read"
+    CUSTOM_FIELDS_MANAGE = "custom-fields:manage"
+    WEBHOOKS_READ = "webhooks:read"
     WEBHOOKS_MANAGE = "webhooks:manage"
     ANALYTICS_READ = "analytics:read"
+    API_KEYS_READ = "api-keys:read"
     API_KEYS_MANAGE = "api-keys:manage"
     SUPPRESSIONS_READ = "suppressions:read"
     SUPPRESSIONS_MANAGE = "suppressions:manage"
@@ -407,6 +866,8 @@ class PermissionScope(str, Enum):
     BROADCASTS_READ = "broadcasts:read"
     BROADCASTS_MANAGE = "broadcasts:manage"
     BROADCASTS_SEND = "broadcasts:send"
+    CONTACT_EVENTS_WRITE = "contact-events:write"
+    CONTACT_EVENTS_MANAGE_SCHEMA = "contact-events:manage-schema"
     ALL = "*"
 
     __str__ = str.__str__
@@ -451,6 +912,24 @@ class SuppressionDetailReason(str, Enum):
     __str__ = str.__str__
 
 
+class SuppressionEventDataReason(str, Enum):
+    HARD_BOUNCE = "hard_bounce"
+    SOFT_BOUNCE = "soft_bounce"
+    COMPLAINT = "complaint"
+    MANUAL = "manual"
+    UNSUBSCRIBE = "unsubscribe"
+    CLEANED = "cleaned"
+
+    __str__ = str.__str__
+
+
+class SuppressionOrigin(str, Enum):
+    WORKSPACE = "workspace"
+    RECIPIENT = "recipient"
+
+    __str__ = str.__str__
+
+
 class SuppressionReason(str, Enum):
     HARD_BOUNCE = "hard_bounce"
     SOFT_BOUNCE = "soft_bounce"
@@ -458,6 +937,24 @@ class SuppressionReason(str, Enum):
     MANUAL = "manual"
     UNSUBSCRIBE = "unsubscribe"
     CLEANED = "cleaned"
+
+    __str__ = str.__str__
+
+
+class SuppressionRecordReason(str, Enum):
+    HARD_BOUNCE = "hard_bounce"
+    SOFT_BOUNCE = "soft_bounce"
+    COMPLAINT = "complaint"
+    MANUAL = "manual"
+    UNSUBSCRIBE = "unsubscribe"
+    CLEANED = "cleaned"
+
+    __str__ = str.__str__
+
+
+class SuppressionScope(str, Enum):
+    ALL = "all"
+    MARKETING = "marketing"
 
     __str__ = str.__str__
 
@@ -482,8 +979,10 @@ class WebhookEventType(str, Enum):
     EMAIL_CANCELLED = "email.cancelled"
     EMAIL_RECEIVED = "email.received"
     EMAIL_RETURN_PATH_REPLY = "email.return_path_reply"
+    EMAIL_ADDRESS_CHANGED = "email.address_changed"
     DOMAIN_VERIFIED = "domain.verified"
     DOMAIN_VERIFICATION_FAILED = "domain.verification_failed"
+    DOMAIN_RECORDS_DRIFTED = "domain.records_drifted"
     TRACKING_DOMAIN_VERIFIED = "tracking_domain.verified"
     TRACKING_DOMAIN_VERIFICATION_FAILED = "tracking_domain.verification_failed"
     CAMPAIGN_STARTED = "campaign.started"
@@ -494,6 +993,7 @@ class WebhookEventType(str, Enum):
     CAMPAIGN_AUTO_PAUSED = "campaign.auto_paused"
     CONTACT_STATUS_CHANGED = "contact.status_changed"
     CONTACT_IMPORT_COMPLETED = "contact.import_completed"
+    CONTACT_FIELDS_CHANGED = "contact.fields_changed"
     SUPPRESSION_CREATED = "suppression.created"
     SUPPRESSION_REMOVED = "suppression.removed"
 
@@ -545,6 +1045,7 @@ class APIError(Model):
     type: APIErrorType | str
     details: list[APIErrorDetail] | NotGiven = NOT_GIVEN
     doc_url: str | NotGiven = NOT_GIVEN
+    retryable: bool | NotGiven = NOT_GIVEN
 
 
 @dataclass
@@ -552,6 +1053,7 @@ class APIErrorDetail(Model):
     code: str
     field: str
     message: str
+    constraint: str | NotGiven = NOT_GIVEN
 
 
 @dataclass
@@ -668,7 +1170,7 @@ class BounceHistoryEntry(Model):
     fault: BounceFault | str | NotGiven = NOT_GIVEN
     feedback_type: str | NotGiven = NOT_GIVEN
     permanent: bool | NotGiven = NOT_GIVEN
-    provider: str | NotGiven = NOT_GIVEN
+    provider: MailboxProvider | str | NotGiven = NOT_GIVEN
     reason: BounceReason | str | NotGiven = NOT_GIVEN
     response: str | NotGiven = NOT_GIVEN
     smtp_code: int | NotGiven = NOT_GIVEN
@@ -788,6 +1290,14 @@ class CancelEmailResponse(Model):
 
 
 @dataclass
+class ConnectorCapabilityGrant(Model):
+    capability: ConnectorCapability | str
+    domains: list[str] | None
+    granted: bool
+    missing_scopes: list[PermissionScope | str]
+
+
+@dataclass
 class Contact(Model):
     created_at: datetime
     email: str
@@ -798,15 +1308,304 @@ class Contact(Model):
     tags: list[Tag]
     updated_at: datetime
     campaigns_received_count: int | NotGiven = NOT_GIVEN
+    custom_field_sources: CustomFieldSources | NotGiven = NOT_GIVEN
+    custom_fields: CustomFieldValues | NotGiven = NOT_GIVEN
     last_activity_at: datetime | None | NotGiven = NOT_GIVEN
     name: str | NotGiven = NOT_GIVEN
+    status_changed_at: datetime | None | NotGiven = NOT_GIVEN
+    status_reason: str | None | NotGiven = NOT_GIVEN
+    status_source: ConsentSource | str | None | NotGiven = NOT_GIVEN
+    suppressions: list[SuppressionRecord] | NotGiven = NOT_GIVEN
 
 
 @dataclass
 class ContactCreate(Model):
     email: str
+    custom_field_sources: CustomFieldSourceWrites | NotGiven = NOT_GIVEN
+    custom_fields: CustomFieldValues | NotGiven = NOT_GIVEN
+    custom_fields_add: CustomFieldMembership | NotGiven = NOT_GIVEN
+    custom_fields_remove: CustomFieldMembership | NotGiven = NOT_GIVEN
     name: str | NotGiven = NOT_GIVEN
     tag_ids: list[str] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventBatch(Model):
+    accepted: int
+    duplicate: int
+    environment: ContactEventBatchEnvironment | str
+    expires_at: datetime
+    id: str
+    received_at: datetime
+    rejected: int
+    results: list[ContactEventResult]
+
+
+@dataclass
+class ContactEventBatchRequest(Model):
+    events: list[ContactEventInput]
+
+
+@dataclass
+class ContactEventCorrection(Model):
+    event_id: str
+    expected_revision: int
+    occurred_at: datetime
+    properties: JsonValue
+    reason: str
+
+
+@dataclass
+class ContactEventCoverage(Model):
+    active: bool
+    covered: list[ContactEventCoverageInterval]
+    environment: ContactEventCoverageEnvironment | str
+    records: list[ContactEventCoverageRecord]
+
+
+@dataclass
+class ContactEventCoverageDeclaration(Model):
+    ends_at: datetime
+    kind: ContactEventCoverageDeclarationKind | str
+    reason: str
+    starts_at: datetime
+
+
+@dataclass
+class ContactEventCoverageInterval(Model):
+    from_: datetime
+    to: datetime
+
+
+@dataclass
+class ContactEventCoverageRecord(Model):
+    created_at: datetime
+    ends_at: datetime | None
+    kind: ContactEventCoverageRecordKind | str
+    reason: str
+    starts_at: datetime
+
+
+@dataclass
+class ContactEventInput(Model):
+    backfill: bool | NotGiven = NOT_GIVEN
+    contact_id: str | NotGiven = NOT_GIVEN
+    event_id: str | NotGiven = NOT_GIVEN
+    occurred_at: str | NotGiven = NOT_GIVEN
+    properties: JsonValue | NotGiven = NOT_GIVEN
+    schema: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventProducer(Model):
+    api_key_ids: list[str]
+    created_at: datetime
+    id: str
+    key: str
+    label: str
+    schema_ids: list[str]
+    updated_at: datetime
+
+
+@dataclass
+class ContactEventProducerCreate(Model):
+    api_key_ids: list[str]
+    key: str
+    label: str
+    schema_ids: list[str]
+
+
+@dataclass
+class ContactEventProducerList(Model):
+    data: list[ContactEventProducer]
+
+
+@dataclass
+class ContactEventProducerUpdate(Model):
+    api_key_ids: list[str]
+    label: str
+    schema_ids: list[str]
+
+
+@dataclass
+class ContactEventProperty(Model):
+    id: str
+    key: str
+    label: str
+    required: bool
+    type: ContactEventPropertyType | str
+    children: list[ContactEventProperty] | NotGiven = NOT_GIVEN
+    item_type: str | NotGiven = NOT_GIVEN
+    unit: str | NotGiven = NOT_GIVEN
+    unit_property: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventPropertyDefinition(Model):
+    key: str
+    type: ContactEventPropertyType | str
+    children: list[ContactEventPropertyDefinition] | NotGiven = NOT_GIVEN
+    item_type: str | NotGiven = NOT_GIVEN
+    label: str | NotGiven = NOT_GIVEN
+    required: bool | NotGiven = NOT_GIVEN
+    unit: str | NotGiven = NOT_GIVEN
+    unit_property: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventReceipt(Model):
+    event_id: str
+    id: str
+    recorded_at: datetime
+    retracted: bool
+    revision: int
+
+
+@dataclass
+class ContactEventRejection(Model):
+    code: ContactEventRejectionCode | str
+    constraint: str | NotGiven = NOT_GIVEN
+    field: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventResult(Model):
+    event_id: str
+    index: int
+    outcome: ContactEventResultOutcome | str
+    id: str | NotGiven = NOT_GIVEN
+    rejection: ContactEventRejection | NotGiven = NOT_GIVEN
+    revision: int | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventRetraction(Model):
+    event_id: str
+    expected_revision: int
+    reason: str
+
+
+@dataclass
+class ContactEventSchema(Model):
+    archived_at: datetime | None
+    created_at: datetime
+    description: str
+    id: str
+    key: str
+    label: str
+    last_received_at: datetime | None
+    properties: list[ContactEventProperty]
+    revision: int
+    state: ContactEventSchemaState | str
+    updated_at: datetime
+
+
+@dataclass
+class ContactEventSchemaCreate(Model):
+    key: str
+    label: str
+    description: str | NotGiven = NOT_GIVEN
+    properties: list[ContactEventPropertyDefinition] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventSchemaGrant(Model):
+    permissions: ContactEventSchemaPermissions
+    subject_id: str
+    subject_kind: ContactEventSchemaGrantSubjectKind | str
+
+
+@dataclass
+class ContactEventSchemaGrants(Model):
+    grants: list[ContactEventSchemaGrant]
+
+
+@dataclass
+class ContactEventSchemaListResponse(Model):
+    data: list[ContactEventSchema]
+    has_more: bool
+    next_cursor: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventSchemaPermissions(Model):
+    read_values: bool
+    use: bool
+
+
+@dataclass
+class ContactEventSchemaRevise(Model):
+    expected_revision: int
+    label: str
+    description: str | NotGiven = NOT_GIVEN
+    properties: list[ContactEventPropertyDefinition] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactEventSchemaRevision(Model):
+    created_at: datetime
+    properties: list[ContactEventProperty]
+    revision: int
+
+
+@dataclass
+class ContactEventSchemaRevisionList(Model):
+    data: list[ContactEventSchemaRevision]
+
+
+@dataclass
+class ContactExport(Model):
+    created_at: datetime
+    field_ids: list[str]
+    format: ContactExportFormat | str
+    id: str
+    processed: int
+    status: FieldJobStatus | str
+    completed_at: datetime | None | NotGiven = NOT_GIVEN
+    error: str | None | NotGiven = NOT_GIVEN
+    file: ContactExportFileObject | None | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactExportCreate(Model):
+    format: ContactExportFormat | str
+    contact_ids: list[str] | NotGiven = NOT_GIVEN
+    field_ids: list[str] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactExportFile(Model):
+    bytes: int
+    expires_at: datetime
+    filename: str
+
+
+@dataclass
+class ContactExportFileObject(Model):
+    bytes: int
+    expires_at: datetime
+    filename: str
+
+
+@dataclass
+class ContactFieldsChangedEventData(Model):
+    activation: ContactFieldsChangedEventDataActivation | str
+    actor: CustomFieldActor
+    changes: list[ContactFieldsChangedEventDataChangesItemObject]
+    committed_at: datetime
+    contact_id: str
+    contact_version: int
+    operation_id: str
+    schema_version: int
+    source: CustomFieldChangeSource | str
+
+
+@dataclass
+class ContactFieldsChangedEventDataChangesItemObject(Model):
+    field_id: str
+    key: str
+    after: JsonValue | NotGiven = NOT_GIVEN
+    before: JsonValue | NotGiven = NOT_GIVEN
 
 
 @dataclass
@@ -817,15 +1616,382 @@ class ContactListResponse(Model):
 
 
 @dataclass
+class ContactPackageField(Model):
+    grants: list[ContactPackageGrant]
+    id: str
+    key: str
+    label: str
+    options: list[ContactPackageOption]
+    owner_kind: ContactPackageFieldOwnerKind | str
+    type: CustomFieldType | str
+
+
+@dataclass
+class ContactPackageGrant(Model):
+    permissions: CustomFieldPermissions
+    role: str
+
+
+@dataclass
+class ContactPackageOption(Model):
+    key: str
+    label: str
+    retired: bool
+
+
+@dataclass
+class ContactPredicate(Model):
+    birthday: str | NotGiven = NOT_GIVEN
+    children: list[ContactPredicate] | NotGiven = NOT_GIVEN
+    date: str | NotGiven = NOT_GIVEN
+    decimal: str | NotGiven = NOT_GIVEN
+    field: ContactPredicateField | str | NotGiven = NOT_GIVEN
+    field_id: str | NotGiven = NOT_GIVEN
+    item_field_id: str | NotGiven = NOT_GIVEN
+    match: ContactPredicateMatch | str | NotGiven = NOT_GIVEN
+    number: int | NotGiven = NOT_GIVEN
+    operator: ContactPredicateOperator | str | NotGiven = NOT_GIVEN
+    text: str | NotGiven = NOT_GIVEN
+    time: datetime | NotGiven = NOT_GIVEN
+    upper_date: str | NotGiven = NOT_GIVEN
+    upper_decimal: str | NotGiven = NOT_GIVEN
+    upper_number: int | NotGiven = NOT_GIVEN
+    upper_time: datetime | NotGiven = NOT_GIVEN
+    values: list[str] | NotGiven = NOT_GIVEN
+    window: ContactPredicateWindowObject | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactPredicateWindowObject(Model):
+    amount: int
+    unit: ContactPredicateWindowObjectUnit | str
+
+
+@dataclass
+class ContactRestore(Model):
+    conflicts: list[ContactRestoreConflict]
+    contacts: int
+    exported_at: datetime
+    fields: list[ContactRestoreField]
+    job: FieldJob
+    package_fields: list[ContactPackageField]
+
+
+@dataclass
+class ContactRestoreConfirm(Model):
+    accept_failed_rows: bool | NotGiven = NOT_GIVEN
+    activation: FieldActivation | str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactRestoreConflict(Model):
+    code: str
+    constraint: str
+    key: str
+    source_id: str
+    options: list[str] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactRestoreField(Model):
+    action: ContactRestoreFieldAction | str
+    source_id: str
+    add_options: bool | NotGiven = NOT_GIVEN
+    field_id: str | NotGiven = NOT_GIVEN
+    grants: list[ContactRestoreGrant] | NotGiven = NOT_GIVEN
+    key: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactRestoreGrant(Model):
+    role: str
+    to: str
+
+
+@dataclass
+class ContactRestorePlan(Model):
+    fields: list[ContactRestoreField]
+
+
+@dataclass
+class ContactSearchRequest(Model):
+    custom_fields: list[str] | NotGiven = NOT_GIVEN
+    ending_before: str | NotGiven = NOT_GIVEN
+    limit: int | NotGiven = NOT_GIVEN
+    sort_field: str | NotGiven = NOT_GIVEN
+    sort_order: ContactSearchRequestSortOrder | str | NotGiven = NOT_GIVEN
+    starting_after: str | NotGiven = NOT_GIVEN
+    where: ContactPredicate | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class ContactStatusChangedEventData(Model):
+    changed_at: datetime
+    contact_id: str
+    email: str
+    previous_status: ContactStatusChangedEventDataPreviousStatus | str | None
+    reason: str | None
+    sequence: int
+    source: ConsentSource | str | None
+    status: ContactStatusChangedEventDataStatus | str
+
+
+@dataclass
 class ContactUpdate(Model):
+    add_tag_ids: list[str] | NotGiven = NOT_GIVEN
+    custom_field_sources: CustomFieldSourceWrites | NotGiven = NOT_GIVEN
+    custom_fields: CustomFieldValues | NotGiven = NOT_GIVEN
+    custom_fields_add: CustomFieldMembership | NotGiven = NOT_GIVEN
+    custom_fields_remove: CustomFieldMembership | NotGiven = NOT_GIVEN
     name: str | NotGiven = NOT_GIVEN
+    remove_tag_ids: list[str] | NotGiven = NOT_GIVEN
     tag_ids: list[str] | NotGiven = NOT_GIVEN
 
 
 @dataclass
 class ContactUpsert(Model):
+    add_tag_ids: list[str] | NotGiven = NOT_GIVEN
+    custom_field_sources: CustomFieldSourceWrites | NotGiven = NOT_GIVEN
+    custom_fields: CustomFieldValues | NotGiven = NOT_GIVEN
+    custom_fields_add: CustomFieldMembership | NotGiven = NOT_GIVEN
+    custom_fields_remove: CustomFieldMembership | NotGiven = NOT_GIVEN
     name: str | NotGiven = NOT_GIVEN
+    remove_tag_ids: list[str] | NotGiven = NOT_GIVEN
     tag_ids: list[str] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CreateContactRestoreBodyObject(Model):
+    file: str
+
+
+@dataclass
+class CreatePreferenceLinkBodyObject(Model):
+    form_key: str
+
+
+@dataclass
+class CustomField(Model):
+    access: CustomFieldPermissions
+    archived_at: datetime | None
+    children: list[CustomField]
+    constraints: CustomFieldConstraints
+    created_at: datetime
+    description: str
+    group: str
+    id: str
+    internal_only: bool
+    key: str
+    kind: CustomFieldKind | str
+    label: str
+    lifecycle: CustomFieldLifecycle | str
+    options: list[CustomFieldOption]
+    parent_id: str | None
+    path: str
+    permitted_operations: list[CustomFieldOperation | str]
+    position: int
+    type: CustomFieldType | str
+    updated_at: datetime
+    version: int
+    item_type: CustomFieldType | str | NotGiven = NOT_GIVEN
+    pending_constraints: CustomFieldConstraints | NotGiven = NOT_GIVEN
+    preset: CustomFieldPreset | str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldActor(Model):
+    id: str
+    kind: CustomFieldActorKind | str
+
+
+@dataclass
+class CustomFieldChildAdd(Model):
+    key: str
+    label: str
+    type: CustomFieldType | str
+    children: list[CustomFieldChildCreate] | NotGiven = NOT_GIVEN
+    constraints: CustomFieldConstraints | NotGiven = NOT_GIVEN
+    description: str | NotGiven = NOT_GIVEN
+    item_type: CustomFieldType | str | NotGiven = NOT_GIVEN
+    options: list[CustomFieldOptionCreate] | NotGiven = NOT_GIVEN
+    parent_id: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldChildCreate(Model):
+    key: str
+    label: str
+    type: CustomFieldType | str
+    children: list[CustomFieldChildCreate] | NotGiven = NOT_GIVEN
+    constraints: CustomFieldConstraints | NotGiven = NOT_GIVEN
+    description: str | NotGiven = NOT_GIVEN
+    item_type: CustomFieldType | str | NotGiven = NOT_GIVEN
+    options: list[CustomFieldOptionCreate] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldConstraints(Model):
+    max_length: int | NotGiven = NOT_GIVEN
+    max_selected: int | NotGiven = NOT_GIVEN
+    maximum: str | NotGiven = NOT_GIVEN
+    min_selected: int | NotGiven = NOT_GIVEN
+    minimum: str | NotGiven = NOT_GIVEN
+    scale: int | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldConstraintViolation(Model):
+    code: str
+    constraint: str
+    contact_id: str
+    email: str
+    value: JsonValue | None
+
+
+@dataclass
+class CustomFieldConstraintViolationList(Model):
+    data: list[CustomFieldConstraintViolation]
+    total: int
+    next_cursor: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldCreate(Model):
+    key: str
+    label: str
+    type: CustomFieldType | str
+    children: list[CustomFieldChildCreate] | NotGiven = NOT_GIVEN
+    constraints: CustomFieldConstraints | NotGiven = NOT_GIVEN
+    description: str | NotGiven = NOT_GIVEN
+    group: str | NotGiven = NOT_GIVEN
+    internal_only: bool | NotGiven = NOT_GIVEN
+    item_type: CustomFieldType | str | NotGiven = NOT_GIVEN
+    options: list[CustomFieldOptionCreate] | NotGiven = NOT_GIVEN
+    preset: CustomFieldPreset | str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldGrant(Model):
+    permissions: CustomFieldPermissions
+    subject_id: str
+    subject_kind: CustomFieldGrantSubjectKind | str
+
+
+@dataclass
+class CustomFieldGrants(Model):
+    grants: list[CustomFieldGrant]
+
+
+@dataclass
+class CustomFieldHistory(Model):
+    data: list[CustomFieldRevision]
+    has_more: bool
+    next_cursor: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldLimits(Model):
+    description_max_length: int
+    group_max_length: int
+    key_max_length: int
+    label_max_length: int
+    option_label_max_length: int
+    options_per_field: int
+
+
+@dataclass
+class CustomFieldListResponse(Model):
+    data: list[CustomField]
+    has_more: bool | NotGiven = NOT_GIVEN
+    next_cursor: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldOption(Model):
+    id: str
+    key: str
+    label: str
+    position: int
+    retired: bool
+    retired_at: datetime | None
+
+
+@dataclass
+class CustomFieldOptionCreate(Model):
+    key: str
+    label: str
+
+
+@dataclass
+class CustomFieldOptionOrder(Model):
+    option_ids: list[str]
+
+
+@dataclass
+class CustomFieldOptionUpdate(Model):
+    label: str
+
+
+@dataclass
+class CustomFieldPermissions(Model):
+    export: bool
+    personalize: bool
+    read: bool
+    write: bool
+
+
+@dataclass
+class CustomFieldRevision(Model):
+    actor: CustomFieldActor
+    committed_at: datetime
+    contact_id: str
+    contact_version: int
+    field_id: str
+    field_key: str
+    id: str
+    operation_id: str
+    source: CustomFieldChangeSource | str
+    after: JsonValue | NotGiven = NOT_GIVEN
+    before: JsonValue | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldSource(Model):
+    committed_at: datetime
+    observed_at: datetime | None
+    ownership_version: int
+    revision: int | None
+    source: str
+    source_id: str
+    stale: bool | None
+
+
+@dataclass
+class CustomFieldSourceWrite(Model):
+    observed_at: datetime | NotGiven = NOT_GIVEN
+    ownership_version: int | NotGiven = NOT_GIVEN
+    revision: int | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldUpdate(Model):
+    constraints: CustomFieldConstraints | NotGiven = NOT_GIVEN
+    description: str | NotGiven = NOT_GIVEN
+    group: str | NotGiven = NOT_GIVEN
+    internal_only: bool | NotGiven = NOT_GIVEN
+    label: str | NotGiven = NOT_GIVEN
+    position: int | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class CustomFieldUsage(Model):
+    active: int
+    active_limit: int
+    limits: CustomFieldLimits
+    retained: int
+    retained_limit: int
+    warning: bool
+    warning_percent: int
 
 
 @dataclass
@@ -904,10 +2070,13 @@ class DomainUpdateOpenTrackingObject(Model):
 class Email(Model):
     created_at: datetime
     id: str
+    pre_rendered: bool
+    purpose: EmailPurpose | str
     status: EmailStatus | str
     updated_at: datetime
     batch_id: str | NotGiven = NOT_GIVEN
     bcc: list[str] | NotGiven = NOT_GIVEN
+    cancellation: EmailCancellationObject | NotGiven = NOT_GIVEN
     cc: list[str] | NotGiven = NOT_GIVEN
     click_count: int | NotGiven = NOT_GIVEN
     delivery_time_ms: int | NotGiven = NOT_GIVEN
@@ -962,9 +2131,18 @@ class EmailBatchResult(Model):
 
 
 @dataclass
+class EmailCancellation(Model):
+    reason: EmailCancellationReason | str | None
+
+
+@dataclass
+class EmailCancellationObject(Model):
+    reason: EmailCancellationObjectReason | str | None
+
+
+@dataclass
 class EmailCreate(Model):
     from_: MailboxAddress
-    subject: str
     to: EmailCreateTo
     allow_duplicate: bool | NotGiven = NOT_GIVEN
     attachments: list[EmailCreateAttachmentsItem] | NotGiven = NOT_GIVEN
@@ -972,10 +2150,14 @@ class EmailCreate(Model):
     cc: EmailCreateCc | NotGiven = NOT_GIVEN
     headers: dict[str, str] | NotGiven = NOT_GIVEN
     html: str | NotGiven = NOT_GIVEN
+    idempotency_key: str | NotGiven = NOT_GIVEN
     metadata: JsonValue | NotGiven = NOT_GIVEN
+    pre_rendered: bool | NotGiven = NOT_GIVEN
     preflight: PreflightOptions | NotGiven = NOT_GIVEN
+    purpose: EmailPurpose | str | NotGiven = NOT_GIVEN
     reply_to: MailboxAddress | NotGiven = NOT_GIVEN
     scheduled_at: datetime | NotGiven = NOT_GIVEN
+    subject: str | NotGiven = NOT_GIVEN
     tags: list[str] | NotGiven = NOT_GIVEN
     template_data: dict[str, str] | NotGiven = NOT_GIVEN
     template_id: str | NotGiven = NOT_GIVEN
@@ -1034,6 +2216,59 @@ class EventListResponse(Model):
 
 
 @dataclass
+class FieldJob(Model):
+    activation: FieldActivation | str
+    conflicted: int
+    created_at: datetime
+    failed: int
+    id: str
+    kind: FieldJobKind | str
+    processed: int
+    source: str
+    status: FieldJobStatus | str
+    total: int
+    cancelled_at: datetime | None | NotGiven = NOT_GIVEN
+    completed_at: datetime | None | NotGiven = NOT_GIVEN
+    confirmed_at: datetime | None | NotGiven = NOT_GIVEN
+    undo_expires_at: datetime | None | NotGiven = NOT_GIVEN
+    undoable: bool | None | NotGiven = NOT_GIVEN
+    undoes_operation_id: str | None | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class FieldJobCreate(Model):
+    items: list[FieldJobItem]
+    activation: FieldActivation | str | NotGiven = NOT_GIVEN
+    dry_run: bool | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class FieldJobItem(Model):
+    contact_id: str | NotGiven = NOT_GIVEN
+    custom_fields: CustomFieldValues | NotGiven = NOT_GIVEN
+    custom_fields_add: CustomFieldMembership | NotGiven = NOT_GIVEN
+    custom_fields_remove: CustomFieldMembership | NotGiven = NOT_GIVEN
+    email: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class FieldJobResult(Model):
+    position: int
+    state: FieldJobResultState | str
+    contact_id: str | None | NotGiven = NOT_GIVEN
+    contact_version: int | None | NotGiven = NOT_GIVEN
+    email: str | None | NotGiven = NOT_GIVEN
+    error: str | None | NotGiven = NOT_GIVEN
+    error_code: str | None | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class FieldJobResultList(Model):
+    data: list[FieldJobResult]
+    next_after: int | None | NotGiven = NOT_GIVEN
+
+
+@dataclass
 class InboundEmail(Model):
     attachment_count: int
     domain_id: str
@@ -1075,6 +2310,34 @@ class InboundEmailListResponse(Model):
 
 
 @dataclass
+class IntegrationContext(Model):
+    api_key: IntegrationContextApiKeyObject
+    capabilities: list[ConnectorCapabilityGrant]
+    domain_restrictions: dict[str, list[str]]
+    scopes: list[PermissionGrant]
+    workspace: IntegrationContextWorkspaceObject
+
+
+@dataclass
+class IntegrationContextApiKeyObject(Model):
+    environment: IntegrationContextApiKeyObjectEnvironment | str
+    id: str
+    name: str
+
+
+@dataclass
+class IntegrationContextWorkspaceObject(Model):
+    id: str
+    name: str
+
+
+@dataclass
+class PreferenceLink(Model):
+    expires_at: datetime
+    url: str
+
+
+@dataclass
 class PreflightOptions(Model):
     spam_check: bool | NotGiven = NOT_GIVEN
     validate: bool | NotGiven = NOT_GIVEN
@@ -1085,6 +2348,26 @@ class PreflightResult(Model):
     spam_action: str | NotGiven = NOT_GIVEN
     spam_score: float | NotGiven = NOT_GIVEN
     validation_errors: list[APIErrorDetail] | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class SendingCapacity(Model):
+    expected_to_expire: int
+    expires_after_hours: int
+    providers: list[SendingCapacityProvider]
+    sent_by: datetime | None
+    waiting: int
+
+
+@dataclass
+class SendingCapacityProvider(Model):
+    expected_to_expire: int
+    level: int
+    provider: str
+    sending: bool
+    sent_by: datetime | None
+    sent_last_24_hours: int
+    waiting: int
 
 
 @dataclass
@@ -1129,7 +2412,13 @@ class Suppression(Model):
     created_at: datetime
     email: str
     id: str
+    origin: SuppressionOrigin | str | None
     reason: SuppressionReason | str
+    scope: SuppressionScope | str
+    source: ConsentSource | str | None
+    suppressed_until: datetime | None
+    temporary: bool
+    updated_at: datetime
 
 
 @dataclass
@@ -1141,9 +2430,28 @@ class SuppressionCreate(Model):
 class SuppressionDetail(Model):
     email: str
     suppressed: bool
+    suppressions: list[SuppressionRecord]
     bounce_history: list[BounceHistoryEntry] | NotGiven = NOT_GIVEN
     created_at: datetime | NotGiven = NOT_GIVEN
+    origin: SuppressionOrigin | str | None | NotGiven = NOT_GIVEN
     reason: SuppressionDetailReason | str | NotGiven = NOT_GIVEN
+    scope: SuppressionScope | str | NotGiven = NOT_GIVEN
+    source: ConsentSource | str | None | NotGiven = NOT_GIVEN
+    suppressed_until: datetime | None | NotGiven = NOT_GIVEN
+    temporary: bool | NotGiven = NOT_GIVEN
+    updated_at: datetime | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class SuppressionEventData(Model):
+    email: str
+    origin: SuppressionOrigin | str | None
+    reason: SuppressionEventDataReason | str
+    scope: SuppressionScope | str
+    source: ConsentSource | str | None
+    temporary: bool
+    created_at: datetime | NotGiven = NOT_GIVEN
+    suppressed_until: datetime | NotGiven = NOT_GIVEN
 
 
 @dataclass
@@ -1151,6 +2459,18 @@ class SuppressionListResponse(Model):
     data: list[Suppression]
     has_more: bool
     next_cursor: str | NotGiven = NOT_GIVEN
+
+
+@dataclass
+class SuppressionRecord(Model):
+    created_at: datetime
+    origin: SuppressionOrigin | str | None
+    reason: SuppressionRecordReason | str
+    scope: SuppressionScope | str
+    source: ConsentSource | str | None
+    suppressed_until: datetime | None
+    temporary: bool
+    updated_at: datetime
 
 
 @dataclass
@@ -1297,6 +2617,7 @@ class Webhook(Model):
     events: list[WebhookEventType | str]
     id: str
     url: str
+    custom_field_ids: list[str] | NotGiven = NOT_GIVEN
     description: str | NotGiven = NOT_GIVEN
     disabled_at: datetime | None | NotGiven = NOT_GIVEN
     disabled_reason: str | None | NotGiven = NOT_GIVEN
@@ -1319,6 +2640,7 @@ class WebhookBulkReplayResponse(Model):
 class WebhookCreateRequest(Model):
     events: list[WebhookEventType | str]
     url: str
+    custom_field_ids: list[str] | NotGiven = NOT_GIVEN
     description: str | NotGiven = NOT_GIVEN
     domain_ids: list[str] | NotGiven = NOT_GIVEN
     secret: str | NotGiven = NOT_GIVEN
@@ -1332,6 +2654,7 @@ class WebhookCreateResponse(Model):
     id: str
     secret: str
     url: str
+    custom_field_ids: list[str] | NotGiven = NOT_GIVEN
     description: str | NotGiven = NOT_GIVEN
     domain_ids: list[str] | NotGiven = NOT_GIVEN
     updated_at: datetime | NotGiven = NOT_GIVEN
@@ -1376,10 +2699,19 @@ class WebhookRotateSecretResponse(Model):
 @dataclass
 class WebhookUpdateRequest(Model):
     active: bool | NotGiven = NOT_GIVEN
+    custom_field_ids: list[str] | NotGiven = NOT_GIVEN
     description: str | NotGiven = NOT_GIVEN
     domain_ids: list[str] | NotGiven = NOT_GIVEN
     events: list[WebhookEventType | str] | NotGiven = NOT_GIVEN
     url: str | NotGiven = NOT_GIVEN
+
+CustomFieldMembership: TypeAlias = JsonValue
+
+CustomFieldSources: TypeAlias = dict[str, CustomFieldSource]
+
+CustomFieldSourceWrites: TypeAlias = dict[str, CustomFieldSourceWrite]
+
+CustomFieldValues: TypeAlias = JsonValue
 
 PermissionGrant: TypeAlias = str
 

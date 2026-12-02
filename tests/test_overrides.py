@@ -105,6 +105,20 @@ def test_the_raw_message_works_as_a_context_manager(clients: Clients) -> None:
     assert collected == RAW_MESSAGE
 
 
+def test_the_export_file_streams_from_its_own_path(clients: Clients) -> None:
+    recorder = Recorder(
+        [Reply(text="email\na@example.com\n", headers={"content-type": "application/octet-stream"})]
+    )
+    client = clients.sync(recorder)
+
+    with client.contacts.download_contact_export("exp_1") as export:
+        collected = b"".join(export.iter_bytes())
+
+    assert str(recorder.requests[0].url).endswith("/contacts/exports/exp_1/file")
+    assert export.content_type == "application/octet-stream"
+    assert collected == b"email\na@example.com\n"
+
+
 def test_a_raw_fetch_maps_an_error_status_to_a_typed_error(clients: Clients) -> None:
     recorder = Recorder(
         [Reply(status=404, body={"type": "not_found", "message": "gone", "request_id": "req_1"})]

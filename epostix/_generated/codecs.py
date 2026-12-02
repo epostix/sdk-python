@@ -29,9 +29,39 @@ CODEC_BOUNCE_HISTORY_ENTRY_KIND: Codec = EnumCodec(models.BounceHistoryEntryKind
 CODEC_BOUNCE_REASON: Codec = EnumCodec(models.BounceReason)
 CODEC_BOUNCE_SOURCE: Codec = EnumCodec(models.BounceSource)
 CODEC_BROADCAST_STATUS: Codec = EnumCodec(models.BroadcastStatus)
+CODEC_CONNECTOR_CAPABILITY: Codec = EnumCodec(models.ConnectorCapability)
+CODEC_CONSENT_SOURCE: Codec = EnumCodec(models.ConsentSource)
 CODEC_CONTACT_ENGAGEMENT_TIER: Codec = EnumCodec(models.ContactEngagementTier)
+CODEC_CONTACT_EVENT_BATCH_ENVIRONMENT: Codec = EnumCodec(models.ContactEventBatchEnvironment)
+CODEC_CONTACT_EVENT_COVERAGE_DECLARATION_KIND: Codec = EnumCodec(models.ContactEventCoverageDeclarationKind)
+CODEC_CONTACT_EVENT_COVERAGE_ENVIRONMENT: Codec = EnumCodec(models.ContactEventCoverageEnvironment)
+CODEC_CONTACT_EVENT_COVERAGE_RECORD_KIND: Codec = EnumCodec(models.ContactEventCoverageRecordKind)
+CODEC_CONTACT_EVENT_PROPERTY_TYPE: Codec = EnumCodec(models.ContactEventPropertyType)
+CODEC_CONTACT_EVENT_REJECTION_CODE: Codec = EnumCodec(models.ContactEventRejectionCode)
+CODEC_CONTACT_EVENT_RESULT_OUTCOME: Codec = EnumCodec(models.ContactEventResultOutcome)
+CODEC_CONTACT_EVENT_SCHEMA_GRANT_SUBJECT_KIND: Codec = EnumCodec(models.ContactEventSchemaGrantSubjectKind)
+CODEC_CONTACT_EVENT_SCHEMA_STATE: Codec = EnumCodec(models.ContactEventSchemaState)
+CODEC_CONTACT_EXPORT_FORMAT: Codec = EnumCodec(models.ContactExportFormat)
+CODEC_CONTACT_FIELDS_CHANGED_EVENT_DATA_ACTIVATION: Codec = EnumCodec(models.ContactFieldsChangedEventDataActivation)
+CODEC_CONTACT_PACKAGE_FIELD_OWNER_KIND: Codec = EnumCodec(models.ContactPackageFieldOwnerKind)
+CODEC_CONTACT_PREDICATE_FIELD: Codec = EnumCodec(models.ContactPredicateField)
+CODEC_CONTACT_PREDICATE_MATCH: Codec = EnumCodec(models.ContactPredicateMatch)
+CODEC_CONTACT_PREDICATE_OPERATOR: Codec = EnumCodec(models.ContactPredicateOperator)
+CODEC_CONTACT_PREDICATE_WINDOW_OBJECT_UNIT: Codec = EnumCodec(models.ContactPredicateWindowObjectUnit)
+CODEC_CONTACT_RESTORE_FIELD_ACTION: Codec = EnumCodec(models.ContactRestoreFieldAction)
+CODEC_CONTACT_SEARCH_REQUEST_SORT_ORDER: Codec = EnumCodec(models.ContactSearchRequestSortOrder)
 CODEC_CONTACT_SOURCE: Codec = EnumCodec(models.ContactSource)
 CODEC_CONTACT_STATUS: Codec = EnumCodec(models.ContactStatus)
+CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_PREVIOUS_STATUS: Codec = EnumCodec(models.ContactStatusChangedEventDataPreviousStatus)
+CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_STATUS: Codec = EnumCodec(models.ContactStatusChangedEventDataStatus)
+CODEC_CUSTOM_FIELD_ACTOR_KIND: Codec = EnumCodec(models.CustomFieldActorKind)
+CODEC_CUSTOM_FIELD_CHANGE_SOURCE: Codec = EnumCodec(models.CustomFieldChangeSource)
+CODEC_CUSTOM_FIELD_GRANT_SUBJECT_KIND: Codec = EnumCodec(models.CustomFieldGrantSubjectKind)
+CODEC_CUSTOM_FIELD_KIND: Codec = EnumCodec(models.CustomFieldKind)
+CODEC_CUSTOM_FIELD_LIFECYCLE: Codec = EnumCodec(models.CustomFieldLifecycle)
+CODEC_CUSTOM_FIELD_OPERATION: Codec = EnumCodec(models.CustomFieldOperation)
+CODEC_CUSTOM_FIELD_PRESET: Codec = EnumCodec(models.CustomFieldPreset)
+CODEC_CUSTOM_FIELD_TYPE: Codec = EnumCodec(models.CustomFieldType)
 CODEC_DNS_RECORD_KIND: Codec = EnumCodec(models.DnsRecordKind)
 CODEC_DNS_RECORD_PURPOSE: Codec = EnumCodec(models.DnsRecordPurpose)
 CODEC_DNS_RECORD_STATUS: Codec = EnumCodec(models.DnsRecordStatus)
@@ -39,14 +69,22 @@ CODEC_DNS_RECORD_TYPE: Codec = EnumCodec(models.DnsRecordType)
 CODEC_DOMAIN_STATUS: Codec = EnumCodec(models.DomainStatus)
 CODEC_EMAIL_BATCH_REQUEST_VALIDATION: Codec = EnumCodec(models.EmailBatchRequestValidation)
 CODEC_EMAIL_BATCH_RESULT_STATUS: Codec = EnumCodec(models.EmailBatchResultStatus)
+CODEC_EMAIL_CANCELLATION_OBJECT_REASON: Codec = EnumCodec(models.EmailCancellationObjectReason)
+CODEC_EMAIL_CANCELLATION_REASON: Codec = EnumCodec(models.EmailCancellationReason)
 CODEC_EMAIL_FAILURE_FAULT: Codec = EnumCodec(models.EmailFailureFault)
 CODEC_EMAIL_FAILURE_REASON: Codec = EnumCodec(models.EmailFailureReason)
 CODEC_EMAIL_MODE: Codec = EnumCodec(models.EmailMode)
+CODEC_EMAIL_PURPOSE: Codec = EnumCodec(models.EmailPurpose)
 CODEC_EMAIL_STATUS: Codec = EnumCodec(models.EmailStatus)
 CODEC_EVENT_TYPE: Codec = EnumCodec(models.EventType)
+CODEC_FIELD_ACTIVATION: Codec = EnumCodec(models.FieldActivation)
+CODEC_FIELD_JOB_KIND: Codec = EnumCodec(models.FieldJobKind)
+CODEC_FIELD_JOB_RESULT_STATE: Codec = EnumCodec(models.FieldJobResultState)
+CODEC_FIELD_JOB_STATUS: Codec = EnumCodec(models.FieldJobStatus)
 CODEC_GET_ANALYTICS_SUMMARY_PURPOSE: Codec = EnumCodec(models.GetAnalyticsSummaryPurpose)
 CODEC_GET_ANALYTICS_TIMESERIES_INTERVAL: Codec = EnumCodec(models.GetAnalyticsTimeseriesInterval)
 CODEC_GET_ANALYTICS_TIMESERIES_PURPOSE: Codec = EnumCodec(models.GetAnalyticsTimeseriesPurpose)
+CODEC_INTEGRATION_CONTEXT_API_KEY_OBJECT_ENVIRONMENT: Codec = EnumCodec(models.IntegrationContextApiKeyObjectEnvironment)
 CODEC_LIST_CONTACTS_ENGAGEMENT_TIER: Codec = EnumCodec(models.ListContactsEngagementTier)
 CODEC_LIST_CONTACTS_STATUS: Codec = EnumCodec(models.ListContactsStatus)
 CODEC_LIST_DOMAINS_STATUS: Codec = EnumCodec(models.ListDomainsStatus)
@@ -54,12 +92,17 @@ CODEC_LIST_EMAILS_STATUS: Codec = EnumCodec(models.ListEmailsStatus)
 CODEC_LIST_EVENTS_EVENT_TYPE: Codec = EnumCodec(models.ListEventsEventType)
 CODEC_LIST_SUPPRESSIONS_REASON: Codec = EnumCodec(models.ListSuppressionsReason)
 CODEC_LIST_WEBHOOK_LOGS_STATUS: Codec = EnumCodec(models.ListWebhookLogsStatus)
+CODEC_MAILBOX_PROVIDER: Codec = EnumCodec(models.MailboxProvider)
 CODEC_PERMISSION_SCOPE: Codec = EnumCodec(models.PermissionScope)
 CODEC_SPAM_ACTION: Codec = EnumCodec(models.SpamAction)
 CODEC_SPAM_CHECK_RESULT_VERDICT: Codec = EnumCodec(models.SpamCheckResultVerdict)
 CODEC_SPAM_ISSUE_SEVERITY: Codec = EnumCodec(models.SpamIssueSeverity)
 CODEC_SUPPRESSION_DETAIL_REASON: Codec = EnumCodec(models.SuppressionDetailReason)
+CODEC_SUPPRESSION_EVENT_DATA_REASON: Codec = EnumCodec(models.SuppressionEventDataReason)
+CODEC_SUPPRESSION_ORIGIN: Codec = EnumCodec(models.SuppressionOrigin)
 CODEC_SUPPRESSION_REASON: Codec = EnumCodec(models.SuppressionReason)
+CODEC_SUPPRESSION_RECORD_REASON: Codec = EnumCodec(models.SuppressionRecordReason)
+CODEC_SUPPRESSION_SCOPE: Codec = EnumCodec(models.SuppressionScope)
 CODEC_WEBHOOK_DELIVERY_LOG_STATUS: Codec = EnumCodec(models.WebhookDeliveryLogStatus)
 CODEC_WEBHOOK_EVENT_TYPE: Codec = EnumCodec(models.WebhookEventType)
 
@@ -126,6 +169,7 @@ CODEC_API_ERROR: Codec = ModelCodec(
         FieldSpec("type", "type", lambda: CODEC_API_ERROR_TYPE, True, False),
         FieldSpec("details", "details", lambda: ArrayCodec(lambda: CODEC_API_ERROR_DETAIL), False, False),
         FieldSpec("doc_url", "doc_url", lambda: PASSTHROUGH, False, False),
+        FieldSpec("retryable", "retryable", lambda: PASSTHROUGH, False, False),
     ),
 )
 CODEC_API_ERROR_DETAIL: Codec = ModelCodec(
@@ -134,6 +178,7 @@ CODEC_API_ERROR_DETAIL: Codec = ModelCodec(
         FieldSpec("code", "code", lambda: PASSTHROUGH, True, False),
         FieldSpec("field", "field", lambda: PASSTHROUGH, True, False),
         FieldSpec("message", "message", lambda: PASSTHROUGH, True, False),
+        FieldSpec("constraint", "constraint", lambda: PASSTHROUGH, False, False),
     ),
 )
 CODEC_API_KEY_CREATE_REQUEST: Codec = ModelCodec(
@@ -263,7 +308,7 @@ CODEC_BOUNCE_HISTORY_ENTRY: Codec = ModelCodec(
         FieldSpec("fault", "fault", lambda: CODEC_BOUNCE_FAULT, False, False),
         FieldSpec("feedback_type", "feedback_type", lambda: PASSTHROUGH, False, False),
         FieldSpec("permanent", "permanent", lambda: PASSTHROUGH, False, False),
-        FieldSpec("provider", "provider", lambda: PASSTHROUGH, False, False),
+        FieldSpec("provider", "provider", lambda: CODEC_MAILBOX_PROVIDER, False, False),
         FieldSpec("reason", "reason", lambda: CODEC_BOUNCE_REASON, False, False),
         FieldSpec("response", "response", lambda: PASSTHROUGH, False, False),
         FieldSpec("smtp_code", "smtp_code", lambda: PASSTHROUGH, False, False),
@@ -396,6 +441,15 @@ CODEC_CANCEL_EMAIL_RESPONSE: Codec = ModelCodec(
         FieldSpec("reason", "reason", lambda: PASSTHROUGH, False, False),
     ),
 )
+CODEC_CONNECTOR_CAPABILITY_GRANT: Codec = ModelCodec(
+    models.ConnectorCapabilityGrant,
+    (
+        FieldSpec("capability", "capability", lambda: CODEC_CONNECTOR_CAPABILITY, True, False),
+        FieldSpec("domains", "domains", lambda: ArrayCodec(lambda: PASSTHROUGH), True, True),
+        FieldSpec("granted", "granted", lambda: PASSTHROUGH, True, False),
+        FieldSpec("missing_scopes", "missing_scopes", lambda: ArrayCodec(lambda: CODEC_PERMISSION_SCOPE), True, False),
+    ),
+)
 CODEC_CONTACT: Codec = ModelCodec(
     models.Contact,
     (
@@ -408,16 +462,338 @@ CODEC_CONTACT: Codec = ModelCodec(
         FieldSpec("tags", "tags", lambda: ArrayCodec(lambda: CODEC_TAG), True, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
         FieldSpec("campaigns_received_count", "campaigns_received_count", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
         FieldSpec("last_activity_at", "last_activity_at", lambda: DATETIME, False, True),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
+        FieldSpec("status_changed_at", "status_changed_at", lambda: DATETIME, False, True),
+        FieldSpec("status_reason", "status_reason", lambda: PASSTHROUGH, False, True),
+        FieldSpec("status_source", "status_source", lambda: CODEC_CONSENT_SOURCE, False, True),
+        FieldSpec("suppressions", "suppressions", lambda: ArrayCodec(lambda: CODEC_SUPPRESSION_RECORD), False, False),
     ),
 )
 CODEC_CONTACT_CREATE: Codec = ModelCodec(
     models.ContactCreate,
     (
         FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
         FieldSpec("tag_ids", "tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_BATCH: Codec = ModelCodec(
+    models.ContactEventBatch,
+    (
+        FieldSpec("accepted", "accepted", lambda: PASSTHROUGH, True, False),
+        FieldSpec("duplicate", "duplicate", lambda: PASSTHROUGH, True, False),
+        FieldSpec("environment", "environment", lambda: CODEC_CONTACT_EVENT_BATCH_ENVIRONMENT, True, False),
+        FieldSpec("expires_at", "expires_at", lambda: DATETIME, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("received_at", "received_at", lambda: DATETIME, True, False),
+        FieldSpec("rejected", "rejected", lambda: PASSTHROUGH, True, False),
+        FieldSpec("results", "results", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_RESULT), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_BATCH_REQUEST: Codec = ModelCodec(
+    models.ContactEventBatchRequest,
+    (
+        FieldSpec("events", "events", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_INPUT), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_CORRECTION: Codec = ModelCodec(
+    models.ContactEventCorrection,
+    (
+        FieldSpec("event_id", "event_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("expected_revision", "expected_revision", lambda: PASSTHROUGH, True, False),
+        FieldSpec("occurred_at", "occurred_at", lambda: DATETIME, True, False),
+        FieldSpec("properties", "properties", lambda: PASSTHROUGH, True, False),
+        FieldSpec("reason", "reason", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_COVERAGE: Codec = ModelCodec(
+    models.ContactEventCoverage,
+    (
+        FieldSpec("active", "active", lambda: PASSTHROUGH, True, False),
+        FieldSpec("covered", "covered", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_COVERAGE_INTERVAL), True, False),
+        FieldSpec("environment", "environment", lambda: CODEC_CONTACT_EVENT_COVERAGE_ENVIRONMENT, True, False),
+        FieldSpec("records", "records", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_COVERAGE_RECORD), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_COVERAGE_DECLARATION: Codec = ModelCodec(
+    models.ContactEventCoverageDeclaration,
+    (
+        FieldSpec("ends_at", "ends_at", lambda: DATETIME, True, False),
+        FieldSpec("kind", "kind", lambda: CODEC_CONTACT_EVENT_COVERAGE_DECLARATION_KIND, True, False),
+        FieldSpec("reason", "reason", lambda: PASSTHROUGH, True, False),
+        FieldSpec("starts_at", "starts_at", lambda: DATETIME, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_COVERAGE_INTERVAL: Codec = ModelCodec(
+    models.ContactEventCoverageInterval,
+    (
+        FieldSpec("from", "from_", lambda: DATETIME, True, False),
+        FieldSpec("to", "to", lambda: DATETIME, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_COVERAGE_RECORD: Codec = ModelCodec(
+    models.ContactEventCoverageRecord,
+    (
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("ends_at", "ends_at", lambda: DATETIME, True, True),
+        FieldSpec("kind", "kind", lambda: CODEC_CONTACT_EVENT_COVERAGE_RECORD_KIND, True, False),
+        FieldSpec("reason", "reason", lambda: PASSTHROUGH, True, False),
+        FieldSpec("starts_at", "starts_at", lambda: DATETIME, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_INPUT: Codec = ModelCodec(
+    models.ContactEventInput,
+    (
+        FieldSpec("backfill", "backfill", lambda: PASSTHROUGH, False, False),
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("event_id", "event_id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("occurred_at", "occurred_at", lambda: PASSTHROUGH, False, False),
+        FieldSpec("properties", "properties", lambda: PASSTHROUGH, False, False),
+        FieldSpec("schema", "schema", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_PRODUCER: Codec = ModelCodec(
+    models.ContactEventProducer,
+    (
+        FieldSpec("api_key_ids", "api_key_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("schema_ids", "schema_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+        FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_PRODUCER_CREATE: Codec = ModelCodec(
+    models.ContactEventProducerCreate,
+    (
+        FieldSpec("api_key_ids", "api_key_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("schema_ids", "schema_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_PRODUCER_LIST: Codec = ModelCodec(
+    models.ContactEventProducerList,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PRODUCER), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_PRODUCER_UPDATE: Codec = ModelCodec(
+    models.ContactEventProducerUpdate,
+    (
+        FieldSpec("api_key_ids", "api_key_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("schema_ids", "schema_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_PROPERTY: Codec = ModelCodec(
+    models.ContactEventProperty,
+    (
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("required", "required", lambda: PASSTHROUGH, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CONTACT_EVENT_PROPERTY_TYPE, True, False),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PROPERTY), False, False),
+        FieldSpec("item_type", "item_type", lambda: PASSTHROUGH, False, False),
+        FieldSpec("unit", "unit", lambda: PASSTHROUGH, False, False),
+        FieldSpec("unit_property", "unit_property", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_PROPERTY_DEFINITION: Codec = ModelCodec(
+    models.ContactEventPropertyDefinition,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CONTACT_EVENT_PROPERTY_TYPE, True, False),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PROPERTY_DEFINITION), False, False),
+        FieldSpec("item_type", "item_type", lambda: PASSTHROUGH, False, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, False, False),
+        FieldSpec("required", "required", lambda: PASSTHROUGH, False, False),
+        FieldSpec("unit", "unit", lambda: PASSTHROUGH, False, False),
+        FieldSpec("unit_property", "unit_property", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_RECEIPT: Codec = ModelCodec(
+    models.ContactEventReceipt,
+    (
+        FieldSpec("event_id", "event_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("recorded_at", "recorded_at", lambda: DATETIME, True, False),
+        FieldSpec("retracted", "retracted", lambda: PASSTHROUGH, True, False),
+        FieldSpec("revision", "revision", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_REJECTION: Codec = ModelCodec(
+    models.ContactEventRejection,
+    (
+        FieldSpec("code", "code", lambda: CODEC_CONTACT_EVENT_REJECTION_CODE, True, False),
+        FieldSpec("constraint", "constraint", lambda: PASSTHROUGH, False, False),
+        FieldSpec("field", "field", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_RESULT: Codec = ModelCodec(
+    models.ContactEventResult,
+    (
+        FieldSpec("event_id", "event_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("index", "index", lambda: PASSTHROUGH, True, False),
+        FieldSpec("outcome", "outcome", lambda: CODEC_CONTACT_EVENT_RESULT_OUTCOME, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("rejection", "rejection", lambda: CODEC_CONTACT_EVENT_REJECTION, False, False),
+        FieldSpec("revision", "revision", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_RETRACTION: Codec = ModelCodec(
+    models.ContactEventRetraction,
+    (
+        FieldSpec("event_id", "event_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("expected_revision", "expected_revision", lambda: PASSTHROUGH, True, False),
+        FieldSpec("reason", "reason", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA: Codec = ModelCodec(
+    models.ContactEventSchema,
+    (
+        FieldSpec("archived_at", "archived_at", lambda: DATETIME, True, True),
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("last_received_at", "last_received_at", lambda: DATETIME, True, True),
+        FieldSpec("properties", "properties", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PROPERTY), True, False),
+        FieldSpec("revision", "revision", lambda: PASSTHROUGH, True, False),
+        FieldSpec("state", "state", lambda: CODEC_CONTACT_EVENT_SCHEMA_STATE, True, False),
+        FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_CREATE: Codec = ModelCodec(
+    models.ContactEventSchemaCreate,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
+        FieldSpec("properties", "properties", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PROPERTY_DEFINITION), False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_GRANT: Codec = ModelCodec(
+    models.ContactEventSchemaGrant,
+    (
+        FieldSpec("permissions", "permissions", lambda: CODEC_CONTACT_EVENT_SCHEMA_PERMISSIONS, True, False),
+        FieldSpec("subject_id", "subject_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("subject_kind", "subject_kind", lambda: CODEC_CONTACT_EVENT_SCHEMA_GRANT_SUBJECT_KIND, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_GRANTS: Codec = ModelCodec(
+    models.ContactEventSchemaGrants,
+    (
+        FieldSpec("grants", "grants", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_SCHEMA_GRANT), True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_LIST_RESPONSE: Codec = ModelCodec(
+    models.ContactEventSchemaListResponse,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_SCHEMA), True, False),
+        FieldSpec("has_more", "has_more", lambda: PASSTHROUGH, True, False),
+        FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_PERMISSIONS: Codec = ModelCodec(
+    models.ContactEventSchemaPermissions,
+    (
+        FieldSpec("read_values", "read_values", lambda: PASSTHROUGH, True, False),
+        FieldSpec("use", "use", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_REVISE: Codec = ModelCodec(
+    models.ContactEventSchemaRevise,
+    (
+        FieldSpec("expected_revision", "expected_revision", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
+        FieldSpec("properties", "properties", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PROPERTY_DEFINITION), False, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_REVISION: Codec = ModelCodec(
+    models.ContactEventSchemaRevision,
+    (
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("properties", "properties", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_PROPERTY), True, False),
+        FieldSpec("revision", "revision", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_EVENT_SCHEMA_REVISION_LIST: Codec = ModelCodec(
+    models.ContactEventSchemaRevisionList,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_CONTACT_EVENT_SCHEMA_REVISION), True, False),
+    ),
+)
+CODEC_CONTACT_EXPORT: Codec = ModelCodec(
+    models.ContactExport,
+    (
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("field_ids", "field_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+        FieldSpec("format", "format", lambda: CODEC_CONTACT_EXPORT_FORMAT, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("processed", "processed", lambda: PASSTHROUGH, True, False),
+        FieldSpec("status", "status", lambda: CODEC_FIELD_JOB_STATUS, True, False),
+        FieldSpec("completed_at", "completed_at", lambda: DATETIME, False, True),
+        FieldSpec("error", "error", lambda: PASSTHROUGH, False, True),
+        FieldSpec("file", "file", lambda: CODEC_CONTACT_EXPORT_FILE_OBJECT, False, True),
+    ),
+)
+CODEC_CONTACT_EXPORT_CREATE: Codec = ModelCodec(
+    models.ContactExportCreate,
+    (
+        FieldSpec("format", "format", lambda: CODEC_CONTACT_EXPORT_FORMAT, True, False),
+        FieldSpec("contact_ids", "contact_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+        FieldSpec("field_ids", "field_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+    ),
+)
+CODEC_CONTACT_EXPORT_FILE: Codec = ModelCodec(
+    models.ContactExportFile,
+    (
+        FieldSpec("bytes", "bytes", lambda: PASSTHROUGH, True, False),
+        FieldSpec("expires_at", "expires_at", lambda: DATETIME, True, False),
+        FieldSpec("filename", "filename", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_EXPORT_FILE_OBJECT: Codec = ModelCodec(
+    models.ContactExportFileObject,
+    (
+        FieldSpec("bytes", "bytes", lambda: PASSTHROUGH, True, False),
+        FieldSpec("expires_at", "expires_at", lambda: DATETIME, True, False),
+        FieldSpec("filename", "filename", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_FIELDS_CHANGED_EVENT_DATA: Codec = ModelCodec(
+    models.ContactFieldsChangedEventData,
+    (
+        FieldSpec("activation", "activation", lambda: CODEC_CONTACT_FIELDS_CHANGED_EVENT_DATA_ACTIVATION, True, False),
+        FieldSpec("actor", "actor", lambda: CODEC_CUSTOM_FIELD_ACTOR, True, False),
+        FieldSpec("changes", "changes", lambda: ArrayCodec(lambda: CODEC_CONTACT_FIELDS_CHANGED_EVENT_DATA_CHANGES_ITEM_OBJECT), True, False),
+        FieldSpec("committed_at", "committed_at", lambda: DATETIME, True, False),
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("contact_version", "contact_version", lambda: PASSTHROUGH, True, False),
+        FieldSpec("operation_id", "operation_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("schema_version", "schema_version", lambda: PASSTHROUGH, True, False),
+        FieldSpec("source", "source", lambda: CODEC_CUSTOM_FIELD_CHANGE_SOURCE, True, False),
+    ),
+)
+CODEC_CONTACT_FIELDS_CHANGED_EVENT_DATA_CHANGES_ITEM_OBJECT: Codec = ModelCodec(
+    models.ContactFieldsChangedEventDataChangesItemObject,
+    (
+        FieldSpec("field_id", "field_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("after", "after", lambda: PASSTHROUGH, False, False),
+        FieldSpec("before", "before", lambda: PASSTHROUGH, False, False),
     ),
 )
 CODEC_CONTACT_LIST_RESPONSE: Codec = ModelCodec(
@@ -428,18 +804,423 @@ CODEC_CONTACT_LIST_RESPONSE: Codec = ModelCodec(
         FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
     ),
 )
+CODEC_CONTACT_PACKAGE_FIELD: Codec = ModelCodec(
+    models.ContactPackageField,
+    (
+        FieldSpec("grants", "grants", lambda: ArrayCodec(lambda: CODEC_CONTACT_PACKAGE_GRANT), True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("options", "options", lambda: ArrayCodec(lambda: CODEC_CONTACT_PACKAGE_OPTION), True, False),
+        FieldSpec("owner_kind", "owner_kind", lambda: CODEC_CONTACT_PACKAGE_FIELD_OWNER_KIND, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CUSTOM_FIELD_TYPE, True, False),
+    ),
+)
+CODEC_CONTACT_PACKAGE_GRANT: Codec = ModelCodec(
+    models.ContactPackageGrant,
+    (
+        FieldSpec("permissions", "permissions", lambda: CODEC_CUSTOM_FIELD_PERMISSIONS, True, False),
+        FieldSpec("role", "role", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_PACKAGE_OPTION: Codec = ModelCodec(
+    models.ContactPackageOption,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("retired", "retired", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_PREDICATE: Codec = ModelCodec(
+    models.ContactPredicate,
+    (
+        FieldSpec("birthday", "birthday", lambda: PASSTHROUGH, False, False),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CONTACT_PREDICATE), False, False),
+        FieldSpec("date", "date", lambda: PASSTHROUGH, False, False),
+        FieldSpec("decimal", "decimal", lambda: PASSTHROUGH, False, False),
+        FieldSpec("field", "field", lambda: CODEC_CONTACT_PREDICATE_FIELD, False, False),
+        FieldSpec("field_id", "field_id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("item_field_id", "item_field_id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("match", "match", lambda: CODEC_CONTACT_PREDICATE_MATCH, False, False),
+        FieldSpec("number", "number", lambda: PASSTHROUGH, False, False),
+        FieldSpec("operator", "operator", lambda: CODEC_CONTACT_PREDICATE_OPERATOR, False, False),
+        FieldSpec("text", "text", lambda: PASSTHROUGH, False, False),
+        FieldSpec("time", "time", lambda: DATETIME, False, False),
+        FieldSpec("upper_date", "upper_date", lambda: PASSTHROUGH, False, False),
+        FieldSpec("upper_decimal", "upper_decimal", lambda: PASSTHROUGH, False, False),
+        FieldSpec("upper_number", "upper_number", lambda: PASSTHROUGH, False, False),
+        FieldSpec("upper_time", "upper_time", lambda: DATETIME, False, False),
+        FieldSpec("values", "values", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+        FieldSpec("window", "window", lambda: CODEC_CONTACT_PREDICATE_WINDOW_OBJECT, False, False),
+    ),
+)
+CODEC_CONTACT_PREDICATE_WINDOW_OBJECT: Codec = ModelCodec(
+    models.ContactPredicateWindowObject,
+    (
+        FieldSpec("amount", "amount", lambda: PASSTHROUGH, True, False),
+        FieldSpec("unit", "unit", lambda: CODEC_CONTACT_PREDICATE_WINDOW_OBJECT_UNIT, True, False),
+    ),
+)
+CODEC_CONTACT_RESTORE: Codec = ModelCodec(
+    models.ContactRestore,
+    (
+        FieldSpec("conflicts", "conflicts", lambda: ArrayCodec(lambda: CODEC_CONTACT_RESTORE_CONFLICT), True, False),
+        FieldSpec("contacts", "contacts", lambda: PASSTHROUGH, True, False),
+        FieldSpec("exported_at", "exported_at", lambda: DATETIME, True, False),
+        FieldSpec("fields", "fields", lambda: ArrayCodec(lambda: CODEC_CONTACT_RESTORE_FIELD), True, False),
+        FieldSpec("job", "job", lambda: CODEC_FIELD_JOB, True, False),
+        FieldSpec("package_fields", "package_fields", lambda: ArrayCodec(lambda: CODEC_CONTACT_PACKAGE_FIELD), True, False),
+    ),
+)
+CODEC_CONTACT_RESTORE_CONFIRM: Codec = ModelCodec(
+    models.ContactRestoreConfirm,
+    (
+        FieldSpec("accept_failed_rows", "accept_failed_rows", lambda: PASSTHROUGH, False, False),
+        FieldSpec("activation", "activation", lambda: CODEC_FIELD_ACTIVATION, False, False),
+    ),
+)
+CODEC_CONTACT_RESTORE_CONFLICT: Codec = ModelCodec(
+    models.ContactRestoreConflict,
+    (
+        FieldSpec("code", "code", lambda: PASSTHROUGH, True, False),
+        FieldSpec("constraint", "constraint", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("source_id", "source_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("options", "options", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+    ),
+)
+CODEC_CONTACT_RESTORE_FIELD: Codec = ModelCodec(
+    models.ContactRestoreField,
+    (
+        FieldSpec("action", "action", lambda: CODEC_CONTACT_RESTORE_FIELD_ACTION, True, False),
+        FieldSpec("source_id", "source_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("add_options", "add_options", lambda: PASSTHROUGH, False, False),
+        FieldSpec("field_id", "field_id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("grants", "grants", lambda: ArrayCodec(lambda: CODEC_CONTACT_RESTORE_GRANT), False, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CONTACT_RESTORE_GRANT: Codec = ModelCodec(
+    models.ContactRestoreGrant,
+    (
+        FieldSpec("role", "role", lambda: PASSTHROUGH, True, False),
+        FieldSpec("to", "to", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CONTACT_RESTORE_PLAN: Codec = ModelCodec(
+    models.ContactRestorePlan,
+    (
+        FieldSpec("fields", "fields", lambda: ArrayCodec(lambda: CODEC_CONTACT_RESTORE_FIELD), True, False),
+    ),
+)
+CODEC_CONTACT_SEARCH_REQUEST: Codec = ModelCodec(
+    models.ContactSearchRequest,
+    (
+        FieldSpec("custom_fields", "custom_fields", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+        FieldSpec("ending_before", "ending_before", lambda: PASSTHROUGH, False, False),
+        FieldSpec("limit", "limit", lambda: PASSTHROUGH, False, False),
+        FieldSpec("sort_field", "sort_field", lambda: PASSTHROUGH, False, False),
+        FieldSpec("sort_order", "sort_order", lambda: CODEC_CONTACT_SEARCH_REQUEST_SORT_ORDER, False, False),
+        FieldSpec("starting_after", "starting_after", lambda: PASSTHROUGH, False, False),
+        FieldSpec("where", "where", lambda: CODEC_CONTACT_PREDICATE, False, False),
+    ),
+)
+CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA: Codec = ModelCodec(
+    models.ContactStatusChangedEventData,
+    (
+        FieldSpec("changed_at", "changed_at", lambda: DATETIME, True, False),
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
+        FieldSpec("previous_status", "previous_status", lambda: CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_PREVIOUS_STATUS, True, True),
+        FieldSpec("reason", "reason", lambda: PASSTHROUGH, True, True),
+        FieldSpec("sequence", "sequence", lambda: PASSTHROUGH, True, False),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
+        FieldSpec("status", "status", lambda: CODEC_CONTACT_STATUS_CHANGED_EVENT_DATA_STATUS, True, False),
+    ),
+)
 CODEC_CONTACT_UPDATE: Codec = ModelCodec(
     models.ContactUpdate,
     (
+        FieldSpec("add_tag_ids", "add_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
+        FieldSpec("remove_tag_ids", "remove_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("tag_ids", "tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
     ),
 )
 CODEC_CONTACT_UPSERT: Codec = ModelCodec(
     models.ContactUpsert,
     (
+        FieldSpec("add_tag_ids", "add_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+        FieldSpec("custom_field_sources", "custom_field_sources", lambda: MapCodec(lambda: CODEC_CUSTOM_FIELD_SOURCE_WRITE), False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
         FieldSpec("name", "name", lambda: PASSTHROUGH, False, False),
+        FieldSpec("remove_tag_ids", "remove_tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("tag_ids", "tag_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+    ),
+)
+CODEC_CREATE_CONTACT_RESTORE_BODY_OBJECT: Codec = ModelCodec(
+    models.CreateContactRestoreBodyObject,
+    (
+        FieldSpec("file", "file", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CREATE_PREFERENCE_LINK_BODY_OBJECT: Codec = ModelCodec(
+    models.CreatePreferenceLinkBodyObject,
+    (
+        FieldSpec("form_key", "form_key", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD: Codec = ModelCodec(
+    models.CustomField,
+    (
+        FieldSpec("access", "access", lambda: CODEC_CUSTOM_FIELD_PERMISSIONS, True, False),
+        FieldSpec("archived_at", "archived_at", lambda: DATETIME, True, True),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD), True, False),
+        FieldSpec("constraints", "constraints", lambda: CODEC_CUSTOM_FIELD_CONSTRAINTS, True, False),
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, True, False),
+        FieldSpec("group", "group", lambda: PASSTHROUGH, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("internal_only", "internal_only", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("kind", "kind", lambda: CODEC_CUSTOM_FIELD_KIND, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("lifecycle", "lifecycle", lambda: CODEC_CUSTOM_FIELD_LIFECYCLE, True, False),
+        FieldSpec("options", "options", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_OPTION), True, False),
+        FieldSpec("parent_id", "parent_id", lambda: PASSTHROUGH, True, True),
+        FieldSpec("path", "path", lambda: PASSTHROUGH, True, False),
+        FieldSpec("permitted_operations", "permitted_operations", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_OPERATION), True, False),
+        FieldSpec("position", "position", lambda: PASSTHROUGH, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CUSTOM_FIELD_TYPE, True, False),
+        FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
+        FieldSpec("version", "version", lambda: PASSTHROUGH, True, False),
+        FieldSpec("item_type", "item_type", lambda: CODEC_CUSTOM_FIELD_TYPE, False, False),
+        FieldSpec("pending_constraints", "pending_constraints", lambda: CODEC_CUSTOM_FIELD_CONSTRAINTS, False, False),
+        FieldSpec("preset", "preset", lambda: CODEC_CUSTOM_FIELD_PRESET, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_ACTOR: Codec = ModelCodec(
+    models.CustomFieldActor,
+    (
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("kind", "kind", lambda: CODEC_CUSTOM_FIELD_ACTOR_KIND, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_CHILD_ADD: Codec = ModelCodec(
+    models.CustomFieldChildAdd,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CUSTOM_FIELD_TYPE, True, False),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_CHILD_CREATE), False, False),
+        FieldSpec("constraints", "constraints", lambda: CODEC_CUSTOM_FIELD_CONSTRAINTS, False, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
+        FieldSpec("item_type", "item_type", lambda: CODEC_CUSTOM_FIELD_TYPE, False, False),
+        FieldSpec("options", "options", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_OPTION_CREATE), False, False),
+        FieldSpec("parent_id", "parent_id", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_CHILD_CREATE: Codec = ModelCodec(
+    models.CustomFieldChildCreate,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CUSTOM_FIELD_TYPE, True, False),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_CHILD_CREATE), False, False),
+        FieldSpec("constraints", "constraints", lambda: CODEC_CUSTOM_FIELD_CONSTRAINTS, False, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
+        FieldSpec("item_type", "item_type", lambda: CODEC_CUSTOM_FIELD_TYPE, False, False),
+        FieldSpec("options", "options", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_OPTION_CREATE), False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_CONSTRAINTS: Codec = ModelCodec(
+    models.CustomFieldConstraints,
+    (
+        FieldSpec("max_length", "max_length", lambda: PASSTHROUGH, False, False),
+        FieldSpec("max_selected", "max_selected", lambda: PASSTHROUGH, False, False),
+        FieldSpec("maximum", "maximum", lambda: PASSTHROUGH, False, False),
+        FieldSpec("min_selected", "min_selected", lambda: PASSTHROUGH, False, False),
+        FieldSpec("minimum", "minimum", lambda: PASSTHROUGH, False, False),
+        FieldSpec("scale", "scale", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_CONSTRAINT_VIOLATION: Codec = ModelCodec(
+    models.CustomFieldConstraintViolation,
+    (
+        FieldSpec("code", "code", lambda: PASSTHROUGH, True, False),
+        FieldSpec("constraint", "constraint", lambda: PASSTHROUGH, True, False),
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
+        FieldSpec("value", "value", lambda: PASSTHROUGH, True, True),
+    ),
+)
+CODEC_CUSTOM_FIELD_CONSTRAINT_VIOLATION_LIST: Codec = ModelCodec(
+    models.CustomFieldConstraintViolationList,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_CONSTRAINT_VIOLATION), True, False),
+        FieldSpec("total", "total", lambda: PASSTHROUGH, True, False),
+        FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_CREATE: Codec = ModelCodec(
+    models.CustomFieldCreate,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("type", "type", lambda: CODEC_CUSTOM_FIELD_TYPE, True, False),
+        FieldSpec("children", "children", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_CHILD_CREATE), False, False),
+        FieldSpec("constraints", "constraints", lambda: CODEC_CUSTOM_FIELD_CONSTRAINTS, False, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
+        FieldSpec("group", "group", lambda: PASSTHROUGH, False, False),
+        FieldSpec("internal_only", "internal_only", lambda: PASSTHROUGH, False, False),
+        FieldSpec("item_type", "item_type", lambda: CODEC_CUSTOM_FIELD_TYPE, False, False),
+        FieldSpec("options", "options", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_OPTION_CREATE), False, False),
+        FieldSpec("preset", "preset", lambda: CODEC_CUSTOM_FIELD_PRESET, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_GRANT: Codec = ModelCodec(
+    models.CustomFieldGrant,
+    (
+        FieldSpec("permissions", "permissions", lambda: CODEC_CUSTOM_FIELD_PERMISSIONS, True, False),
+        FieldSpec("subject_id", "subject_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("subject_kind", "subject_kind", lambda: CODEC_CUSTOM_FIELD_GRANT_SUBJECT_KIND, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_GRANTS: Codec = ModelCodec(
+    models.CustomFieldGrants,
+    (
+        FieldSpec("grants", "grants", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_GRANT), True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_HISTORY: Codec = ModelCodec(
+    models.CustomFieldHistory,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD_REVISION), True, False),
+        FieldSpec("has_more", "has_more", lambda: PASSTHROUGH, True, False),
+        FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_LIMITS: Codec = ModelCodec(
+    models.CustomFieldLimits,
+    (
+        FieldSpec("description_max_length", "description_max_length", lambda: PASSTHROUGH, True, False),
+        FieldSpec("group_max_length", "group_max_length", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key_max_length", "key_max_length", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label_max_length", "label_max_length", lambda: PASSTHROUGH, True, False),
+        FieldSpec("option_label_max_length", "option_label_max_length", lambda: PASSTHROUGH, True, False),
+        FieldSpec("options_per_field", "options_per_field", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_LIST_RESPONSE: Codec = ModelCodec(
+    models.CustomFieldListResponse,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_CUSTOM_FIELD), True, False),
+        FieldSpec("has_more", "has_more", lambda: PASSTHROUGH, False, False),
+        FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_OPTION: Codec = ModelCodec(
+    models.CustomFieldOption,
+    (
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+        FieldSpec("position", "position", lambda: PASSTHROUGH, True, False),
+        FieldSpec("retired", "retired", lambda: PASSTHROUGH, True, False),
+        FieldSpec("retired_at", "retired_at", lambda: DATETIME, True, True),
+    ),
+)
+CODEC_CUSTOM_FIELD_OPTION_CREATE: Codec = ModelCodec(
+    models.CustomFieldOptionCreate,
+    (
+        FieldSpec("key", "key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_OPTION_ORDER: Codec = ModelCodec(
+    models.CustomFieldOptionOrder,
+    (
+        FieldSpec("option_ids", "option_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_OPTION_UPDATE: Codec = ModelCodec(
+    models.CustomFieldOptionUpdate,
+    (
+        FieldSpec("label", "label", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_PERMISSIONS: Codec = ModelCodec(
+    models.CustomFieldPermissions,
+    (
+        FieldSpec("export", "export", lambda: PASSTHROUGH, True, False),
+        FieldSpec("personalize", "personalize", lambda: PASSTHROUGH, True, False),
+        FieldSpec("read", "read", lambda: PASSTHROUGH, True, False),
+        FieldSpec("write", "write", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_REVISION: Codec = ModelCodec(
+    models.CustomFieldRevision,
+    (
+        FieldSpec("actor", "actor", lambda: CODEC_CUSTOM_FIELD_ACTOR, True, False),
+        FieldSpec("committed_at", "committed_at", lambda: DATETIME, True, False),
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("contact_version", "contact_version", lambda: PASSTHROUGH, True, False),
+        FieldSpec("field_id", "field_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("field_key", "field_key", lambda: PASSTHROUGH, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("operation_id", "operation_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("source", "source", lambda: CODEC_CUSTOM_FIELD_CHANGE_SOURCE, True, False),
+        FieldSpec("after", "after", lambda: PASSTHROUGH, False, False),
+        FieldSpec("before", "before", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_SOURCE: Codec = ModelCodec(
+    models.CustomFieldSource,
+    (
+        FieldSpec("committed_at", "committed_at", lambda: DATETIME, True, False),
+        FieldSpec("observed_at", "observed_at", lambda: DATETIME, True, True),
+        FieldSpec("ownership_version", "ownership_version", lambda: PASSTHROUGH, True, False),
+        FieldSpec("revision", "revision", lambda: PASSTHROUGH, True, True),
+        FieldSpec("source", "source", lambda: PASSTHROUGH, True, False),
+        FieldSpec("source_id", "source_id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("stale", "stale", lambda: PASSTHROUGH, True, True),
+    ),
+)
+CODEC_CUSTOM_FIELD_SOURCE_WRITE: Codec = ModelCodec(
+    models.CustomFieldSourceWrite,
+    (
+        FieldSpec("observed_at", "observed_at", lambda: DATETIME, False, False),
+        FieldSpec("ownership_version", "ownership_version", lambda: PASSTHROUGH, False, False),
+        FieldSpec("revision", "revision", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_UPDATE: Codec = ModelCodec(
+    models.CustomFieldUpdate,
+    (
+        FieldSpec("constraints", "constraints", lambda: CODEC_CUSTOM_FIELD_CONSTRAINTS, False, False),
+        FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
+        FieldSpec("group", "group", lambda: PASSTHROUGH, False, False),
+        FieldSpec("internal_only", "internal_only", lambda: PASSTHROUGH, False, False),
+        FieldSpec("label", "label", lambda: PASSTHROUGH, False, False),
+        FieldSpec("position", "position", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_CUSTOM_FIELD_USAGE: Codec = ModelCodec(
+    models.CustomFieldUsage,
+    (
+        FieldSpec("active", "active", lambda: PASSTHROUGH, True, False),
+        FieldSpec("active_limit", "active_limit", lambda: PASSTHROUGH, True, False),
+        FieldSpec("limits", "limits", lambda: CODEC_CUSTOM_FIELD_LIMITS, True, False),
+        FieldSpec("retained", "retained", lambda: PASSTHROUGH, True, False),
+        FieldSpec("retained_limit", "retained_limit", lambda: PASSTHROUGH, True, False),
+        FieldSpec("warning", "warning", lambda: PASSTHROUGH, True, False),
+        FieldSpec("warning_percent", "warning_percent", lambda: PASSTHROUGH, True, False),
     ),
 )
 CODEC_DNS_RECORD: Codec = ModelCodec(
@@ -528,10 +1309,13 @@ CODEC_EMAIL: Codec = ModelCodec(
     (
         FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
         FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("pre_rendered", "pre_rendered", lambda: PASSTHROUGH, True, False),
+        FieldSpec("purpose", "purpose", lambda: CODEC_EMAIL_PURPOSE, True, False),
         FieldSpec("status", "status", lambda: CODEC_EMAIL_STATUS, True, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
         FieldSpec("batch_id", "batch_id", lambda: PASSTHROUGH, False, False),
         FieldSpec("bcc", "bcc", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
+        FieldSpec("cancellation", "cancellation", lambda: CODEC_EMAIL_CANCELLATION_OBJECT, False, False),
         FieldSpec("cc", "cc", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("click_count", "click_count", lambda: PASSTHROUGH, False, False),
         FieldSpec("delivery_time_ms", "delivery_time_ms", lambda: PASSTHROUGH, False, False),
@@ -589,11 +1373,22 @@ CODEC_EMAIL_BATCH_RESULT: Codec = ModelCodec(
         FieldSpec("id", "id", lambda: PASSTHROUGH, False, False),
     ),
 )
+CODEC_EMAIL_CANCELLATION: Codec = ModelCodec(
+    models.EmailCancellation,
+    (
+        FieldSpec("reason", "reason", lambda: CODEC_EMAIL_CANCELLATION_REASON, True, True),
+    ),
+)
+CODEC_EMAIL_CANCELLATION_OBJECT: Codec = ModelCodec(
+    models.EmailCancellationObject,
+    (
+        FieldSpec("reason", "reason", lambda: CODEC_EMAIL_CANCELLATION_OBJECT_REASON, True, True),
+    ),
+)
 CODEC_EMAIL_CREATE: Codec = ModelCodec(
     models.EmailCreate,
     (
         FieldSpec("from", "from_", lambda: CODEC_MAILBOX_ADDRESS, True, False),
-        FieldSpec("subject", "subject", lambda: PASSTHROUGH, True, False),
         FieldSpec("to", "to", lambda: CODEC_EMAIL_CREATE_TO, True, False),
         FieldSpec("allow_duplicate", "allow_duplicate", lambda: PASSTHROUGH, False, False),
         FieldSpec("attachments", "attachments", lambda: ArrayCodec(lambda: CODEC_EMAIL_CREATE_ATTACHMENTS_ITEM), False, False),
@@ -601,10 +1396,14 @@ CODEC_EMAIL_CREATE: Codec = ModelCodec(
         FieldSpec("cc", "cc", lambda: CODEC_EMAIL_CREATE_CC, False, False),
         FieldSpec("headers", "headers", lambda: MapCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("html", "html", lambda: PASSTHROUGH, False, False),
+        FieldSpec("idempotency_key", "idempotency_key", lambda: PASSTHROUGH, False, False),
         FieldSpec("metadata", "metadata", lambda: PASSTHROUGH, False, False),
+        FieldSpec("pre_rendered", "pre_rendered", lambda: PASSTHROUGH, False, False),
         FieldSpec("preflight", "preflight", lambda: CODEC_PREFLIGHT_OPTIONS, False, False),
+        FieldSpec("purpose", "purpose", lambda: CODEC_EMAIL_PURPOSE, False, False),
         FieldSpec("reply_to", "reply_to", lambda: CODEC_MAILBOX_ADDRESS, False, False),
         FieldSpec("scheduled_at", "scheduled_at", lambda: DATETIME, False, False),
+        FieldSpec("subject", "subject", lambda: PASSTHROUGH, False, False),
         FieldSpec("tags", "tags", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("template_data", "template_data", lambda: MapCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("template_id", "template_id", lambda: PASSTHROUGH, False, False),
@@ -669,6 +1468,64 @@ CODEC_EVENT_LIST_RESPONSE: Codec = ModelCodec(
         FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
     ),
 )
+CODEC_FIELD_JOB: Codec = ModelCodec(
+    models.FieldJob,
+    (
+        FieldSpec("activation", "activation", lambda: CODEC_FIELD_ACTIVATION, True, False),
+        FieldSpec("conflicted", "conflicted", lambda: PASSTHROUGH, True, False),
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("failed", "failed", lambda: PASSTHROUGH, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("kind", "kind", lambda: CODEC_FIELD_JOB_KIND, True, False),
+        FieldSpec("processed", "processed", lambda: PASSTHROUGH, True, False),
+        FieldSpec("source", "source", lambda: PASSTHROUGH, True, False),
+        FieldSpec("status", "status", lambda: CODEC_FIELD_JOB_STATUS, True, False),
+        FieldSpec("total", "total", lambda: PASSTHROUGH, True, False),
+        FieldSpec("cancelled_at", "cancelled_at", lambda: DATETIME, False, True),
+        FieldSpec("completed_at", "completed_at", lambda: DATETIME, False, True),
+        FieldSpec("confirmed_at", "confirmed_at", lambda: DATETIME, False, True),
+        FieldSpec("undo_expires_at", "undo_expires_at", lambda: DATETIME, False, True),
+        FieldSpec("undoable", "undoable", lambda: PASSTHROUGH, False, True),
+        FieldSpec("undoes_operation_id", "undoes_operation_id", lambda: PASSTHROUGH, False, True),
+    ),
+)
+CODEC_FIELD_JOB_CREATE: Codec = ModelCodec(
+    models.FieldJobCreate,
+    (
+        FieldSpec("items", "items", lambda: ArrayCodec(lambda: CODEC_FIELD_JOB_ITEM), True, False),
+        FieldSpec("activation", "activation", lambda: CODEC_FIELD_ACTIVATION, False, False),
+        FieldSpec("dry_run", "dry_run", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_FIELD_JOB_ITEM: Codec = ModelCodec(
+    models.FieldJobItem,
+    (
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields", "custom_fields", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_add", "custom_fields_add", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_fields_remove", "custom_fields_remove", lambda: PASSTHROUGH, False, False),
+        FieldSpec("email", "email", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_FIELD_JOB_RESULT: Codec = ModelCodec(
+    models.FieldJobResult,
+    (
+        FieldSpec("position", "position", lambda: PASSTHROUGH, True, False),
+        FieldSpec("state", "state", lambda: CODEC_FIELD_JOB_RESULT_STATE, True, False),
+        FieldSpec("contact_id", "contact_id", lambda: PASSTHROUGH, False, True),
+        FieldSpec("contact_version", "contact_version", lambda: PASSTHROUGH, False, True),
+        FieldSpec("email", "email", lambda: PASSTHROUGH, False, True),
+        FieldSpec("error", "error", lambda: PASSTHROUGH, False, True),
+        FieldSpec("error_code", "error_code", lambda: PASSTHROUGH, False, True),
+    ),
+)
+CODEC_FIELD_JOB_RESULT_LIST: Codec = ModelCodec(
+    models.FieldJobResultList,
+    (
+        FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_FIELD_JOB_RESULT), True, False),
+        FieldSpec("next_after", "next_after", lambda: PASSTHROUGH, False, True),
+    ),
+)
 CODEC_INBOUND_EMAIL: Codec = ModelCodec(
     models.InboundEmail,
     (
@@ -714,6 +1571,38 @@ CODEC_INBOUND_EMAIL_LIST_RESPONSE: Codec = ModelCodec(
         FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
     ),
 )
+CODEC_INTEGRATION_CONTEXT: Codec = ModelCodec(
+    models.IntegrationContext,
+    (
+        FieldSpec("api_key", "api_key", lambda: CODEC_INTEGRATION_CONTEXT_API_KEY_OBJECT, True, False),
+        FieldSpec("capabilities", "capabilities", lambda: ArrayCodec(lambda: CODEC_CONNECTOR_CAPABILITY_GRANT), True, False),
+        FieldSpec("domain_restrictions", "domain_restrictions", lambda: MapCodec(lambda: ArrayCodec(lambda: PASSTHROUGH)), True, False),
+        FieldSpec("scopes", "scopes", lambda: ArrayCodec(lambda: PASSTHROUGH), True, False),
+        FieldSpec("workspace", "workspace", lambda: CODEC_INTEGRATION_CONTEXT_WORKSPACE_OBJECT, True, False),
+    ),
+)
+CODEC_INTEGRATION_CONTEXT_API_KEY_OBJECT: Codec = ModelCodec(
+    models.IntegrationContextApiKeyObject,
+    (
+        FieldSpec("environment", "environment", lambda: CODEC_INTEGRATION_CONTEXT_API_KEY_OBJECT_ENVIRONMENT, True, False),
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("name", "name", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_INTEGRATION_CONTEXT_WORKSPACE_OBJECT: Codec = ModelCodec(
+    models.IntegrationContextWorkspaceObject,
+    (
+        FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("name", "name", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_PREFERENCE_LINK: Codec = ModelCodec(
+    models.PreferenceLink,
+    (
+        FieldSpec("expires_at", "expires_at", lambda: DATETIME, True, False),
+        FieldSpec("url", "url", lambda: PASSTHROUGH, True, False),
+    ),
+)
 CODEC_PREFLIGHT_OPTIONS: Codec = ModelCodec(
     models.PreflightOptions,
     (
@@ -727,6 +1616,28 @@ CODEC_PREFLIGHT_RESULT: Codec = ModelCodec(
         FieldSpec("spam_action", "spam_action", lambda: PASSTHROUGH, False, False),
         FieldSpec("spam_score", "spam_score", lambda: PASSTHROUGH, False, False),
         FieldSpec("validation_errors", "validation_errors", lambda: ArrayCodec(lambda: CODEC_API_ERROR_DETAIL), False, False),
+    ),
+)
+CODEC_SENDING_CAPACITY: Codec = ModelCodec(
+    models.SendingCapacity,
+    (
+        FieldSpec("expected_to_expire", "expected_to_expire", lambda: PASSTHROUGH, True, False),
+        FieldSpec("expires_after_hours", "expires_after_hours", lambda: PASSTHROUGH, True, False),
+        FieldSpec("providers", "providers", lambda: ArrayCodec(lambda: CODEC_SENDING_CAPACITY_PROVIDER), True, False),
+        FieldSpec("sent_by", "sent_by", lambda: DATETIME, True, True),
+        FieldSpec("waiting", "waiting", lambda: PASSTHROUGH, True, False),
+    ),
+)
+CODEC_SENDING_CAPACITY_PROVIDER: Codec = ModelCodec(
+    models.SendingCapacityProvider,
+    (
+        FieldSpec("expected_to_expire", "expected_to_expire", lambda: PASSTHROUGH, True, False),
+        FieldSpec("level", "level", lambda: PASSTHROUGH, True, False),
+        FieldSpec("provider", "provider", lambda: PASSTHROUGH, True, False),
+        FieldSpec("sending", "sending", lambda: PASSTHROUGH, True, False),
+        FieldSpec("sent_by", "sent_by", lambda: DATETIME, True, True),
+        FieldSpec("sent_last_24_hours", "sent_last_24_hours", lambda: PASSTHROUGH, True, False),
+        FieldSpec("waiting", "waiting", lambda: PASSTHROUGH, True, False),
     ),
 )
 CODEC_SPAM_CHECK_DETAILS: Codec = ModelCodec(
@@ -776,7 +1687,13 @@ CODEC_SUPPRESSION: Codec = ModelCodec(
         FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
         FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
         FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, True, True),
         FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_REASON, True, False),
+        FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, True, False),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
+        FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, True, True),
+        FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, True, False),
+        FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
     ),
 )
 CODEC_SUPPRESSION_CREATE: Codec = ModelCodec(
@@ -790,9 +1707,29 @@ CODEC_SUPPRESSION_DETAIL: Codec = ModelCodec(
     (
         FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
         FieldSpec("suppressed", "suppressed", lambda: PASSTHROUGH, True, False),
+        FieldSpec("suppressions", "suppressions", lambda: ArrayCodec(lambda: CODEC_SUPPRESSION_RECORD), True, False),
         FieldSpec("bounce_history", "bounce_history", lambda: ArrayCodec(lambda: CODEC_BOUNCE_HISTORY_ENTRY), False, False),
         FieldSpec("created_at", "created_at", lambda: DATETIME, False, False),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, False, True),
         FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_DETAIL_REASON, False, False),
+        FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, False, False),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, False, True),
+        FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, False, True),
+        FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, False, False),
+        FieldSpec("updated_at", "updated_at", lambda: DATETIME, False, False),
+    ),
+)
+CODEC_SUPPRESSION_EVENT_DATA: Codec = ModelCodec(
+    models.SuppressionEventData,
+    (
+        FieldSpec("email", "email", lambda: PASSTHROUGH, True, False),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, True, True),
+        FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_EVENT_DATA_REASON, True, False),
+        FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, True, False),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
+        FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, True, False),
+        FieldSpec("created_at", "created_at", lambda: DATETIME, False, False),
+        FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, False, False),
     ),
 )
 CODEC_SUPPRESSION_LIST_RESPONSE: Codec = ModelCodec(
@@ -801,6 +1738,19 @@ CODEC_SUPPRESSION_LIST_RESPONSE: Codec = ModelCodec(
         FieldSpec("data", "data", lambda: ArrayCodec(lambda: CODEC_SUPPRESSION), True, False),
         FieldSpec("has_more", "has_more", lambda: PASSTHROUGH, True, False),
         FieldSpec("next_cursor", "next_cursor", lambda: PASSTHROUGH, False, False),
+    ),
+)
+CODEC_SUPPRESSION_RECORD: Codec = ModelCodec(
+    models.SuppressionRecord,
+    (
+        FieldSpec("created_at", "created_at", lambda: DATETIME, True, False),
+        FieldSpec("origin", "origin", lambda: CODEC_SUPPRESSION_ORIGIN, True, True),
+        FieldSpec("reason", "reason", lambda: CODEC_SUPPRESSION_RECORD_REASON, True, False),
+        FieldSpec("scope", "scope", lambda: CODEC_SUPPRESSION_SCOPE, True, False),
+        FieldSpec("source", "source", lambda: CODEC_CONSENT_SOURCE, True, True),
+        FieldSpec("suppressed_until", "suppressed_until", lambda: DATETIME, True, True),
+        FieldSpec("temporary", "temporary", lambda: PASSTHROUGH, True, False),
+        FieldSpec("updated_at", "updated_at", lambda: DATETIME, True, False),
     ),
 )
 CODEC_TAG: Codec = ModelCodec(
@@ -964,6 +1914,7 @@ CODEC_WEBHOOK: Codec = ModelCodec(
         FieldSpec("events", "events", lambda: ArrayCodec(lambda: CODEC_WEBHOOK_EVENT_TYPE), True, False),
         FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
         FieldSpec("url", "url", lambda: PASSTHROUGH, True, False),
+        FieldSpec("custom_field_ids", "custom_field_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
         FieldSpec("disabled_at", "disabled_at", lambda: DATETIME, False, True),
         FieldSpec("disabled_reason", "disabled_reason", lambda: PASSTHROUGH, False, True),
@@ -989,6 +1940,7 @@ CODEC_WEBHOOK_CREATE_REQUEST: Codec = ModelCodec(
     (
         FieldSpec("events", "events", lambda: ArrayCodec(lambda: CODEC_WEBHOOK_EVENT_TYPE), True, False),
         FieldSpec("url", "url", lambda: PASSTHROUGH, True, False),
+        FieldSpec("custom_field_ids", "custom_field_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
         FieldSpec("domain_ids", "domain_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("secret", "secret", lambda: PASSTHROUGH, False, False),
@@ -1003,6 +1955,7 @@ CODEC_WEBHOOK_CREATE_RESPONSE: Codec = ModelCodec(
         FieldSpec("id", "id", lambda: PASSTHROUGH, True, False),
         FieldSpec("secret", "secret", lambda: PASSTHROUGH, True, False),
         FieldSpec("url", "url", lambda: PASSTHROUGH, True, False),
+        FieldSpec("custom_field_ids", "custom_field_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
         FieldSpec("domain_ids", "domain_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("updated_at", "updated_at", lambda: DATETIME, False, False),
@@ -1052,6 +2005,7 @@ CODEC_WEBHOOK_UPDATE_REQUEST: Codec = ModelCodec(
     models.WebhookUpdateRequest,
     (
         FieldSpec("active", "active", lambda: PASSTHROUGH, False, False),
+        FieldSpec("custom_field_ids", "custom_field_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("description", "description", lambda: PASSTHROUGH, False, False),
         FieldSpec("domain_ids", "domain_ids", lambda: ArrayCodec(lambda: PASSTHROUGH), False, False),
         FieldSpec("events", "events", lambda: ArrayCodec(lambda: CODEC_WEBHOOK_EVENT_TYPE), False, False),

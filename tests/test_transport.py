@@ -17,7 +17,7 @@ from epostix import (
     RetryPolicy,
     addr,
 )
-from epostix.models import EmailCreate
+from epostix.models import ContactUpdate, EmailCreate
 
 AUTO_KEY = re.compile(r"^epx_auto_[0-9a-f]{32}$")
 
@@ -283,3 +283,14 @@ def test_a_bearer_prefixed_key_is_refused() -> None:
 def test_a_malformed_base_url_is_refused() -> None:
     with pytest.raises(EpostixConfigurationError):
         Epostix(API_KEY, base_url="not-a-url")
+
+
+def test_if_match_travels_as_a_header_not_a_query_parameter(clients: Clients) -> None:
+    recorder = Recorder([Reply(body={"id": "con_1", "email": "a@example.com"})])
+    client = clients.sync(recorder)
+
+    client.contacts.update_contact("con_1", ContactUpdate(), if_match='"3"')
+
+    request = recorder.requests[0]
+    assert request.headers["if-match"] == '"3"'
+    assert request.url.query == b""
